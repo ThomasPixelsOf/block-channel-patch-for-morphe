@@ -1,6 +1,8 @@
 <div align="center">
 
-# Block Channel Patch for Morphe
+# Block Channel Patch
+
+<sub>A channel blocklist for use with Morphe</sub>
 
 **Make channels you never want to see again simply disappear.**
 
@@ -87,12 +89,16 @@ See [SECURITY.md](SECURITY.md) to report a vulnerability.
 
 ## Disclaimer
 
-This project is **not affiliated with, endorsed or sponsored by Google LLC or YouTube**.
-YouTube is a trademark of Google LLC, used here only to describe what the patch works with.
+This project is **not affiliated with, endorsed or sponsored by Google LLC, YouTube or the Morphe
+project**. It is an independent, modified version of parts of Morphe patches. YouTube is a trademark of
+Google LLC and "Morphe" a name of the Morphe project; both are used here only to describe what the patch
+works with.
 The patch only hides content you choose not to see. It does not block ads, unlock paid features,
 download videos or circumvent any protection. No Google code, APK or asset is included or distributed.
 Use it at your own risk and in accordance with the laws and terms that apply to you.
 
 ## License
 
-[GPL-3.0](LICENSE), like Morphe patches, on which this work builds.
+[GPL-3.0](LICENSE), like Morphe patches, on which this work builds. As required by Morphe's license
+terms (GPLv3 section 7), their [NOTICE](NOTICE) is included unchanged. The files in `morphe-tree/` are
+new, and `diffs/morphe-modifications.diff` shows every change made to Morphe's own files.
