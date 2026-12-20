@@ -1,0 +1,15 @@
+# Never commit built apps, signing keys or personal data.
+*.apk
+*.apkm
+*.apks
+*.xapk
+*.mpp
+*.jks
+*.keystore
+*.jar
+liste-de-blocage*.json
+YouTube_Morphe_Settings*.txt
+blocklist-journal*.txt
+build/
+.gradle/
+local.properties

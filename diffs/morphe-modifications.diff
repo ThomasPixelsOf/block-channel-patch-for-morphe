@@ -1,0 +1,398 @@
+diff --git a/extensions/shared-youtube/library/src/main/java/app/morphe/extension/shared/settings/BaseActivityHook.java b/extensions/shared-youtube/library/src/main/java/app/morphe/extension/shared/settings/BaseActivityHook.java
+index 262a358..a2f7418 100644
+--- a/extensions/shared-youtube/library/src/main/java/app/morphe/extension/shared/settings/BaseActivityHook.java
++++ b/extensions/shared-youtube/library/src/main/java/app/morphe/extension/shared/settings/BaseActivityHook.java
+@@ -42,6 +42,7 @@ import app.morphe.extension.shared.ui.LanguageDirection;
+ public abstract class BaseActivityHook extends Activity {
+ 
+     public static final String MORPHE_SETTINGS_INTENT = "morphe_settings_intent";
++    public static final String MORPHE_BLOCKLIST_INTENT = "morphe_blocklist_intent";
+     protected static final int ID_MORPHE_SETTINGS_FRAGMENTS =
+             ResourceUtils.getIdentifierOrThrow(ResourceType.ID, "morphe_settings_fragments");
+     private static final int ID_MORPHE_TOOLBAR_PARENT =
+@@ -80,7 +81,8 @@ public abstract class BaseActivityHook extends Activity {
+ 
+             // Sanity check.
+             String dataString = activity.getIntent().getDataString();
+-            if (!MORPHE_SETTINGS_INTENT.equals(dataString)) {
++            if (!MORPHE_SETTINGS_INTENT.equals(dataString)
++                    && !MORPHE_BLOCKLIST_INTENT.equals(dataString)) {
+                 Logger.printException(() -> "Unknown intent: " + dataString);
+                 return;
+             }
+diff --git a/extensions/youtube/src/main/java/app/morphe/extension/youtube/patches/utils/FlyoutUtils.java b/extensions/youtube/src/main/java/app/morphe/extension/youtube/patches/utils/FlyoutUtils.java
+index a852589..7b2dfb3 100644
+--- a/extensions/youtube/src/main/java/app/morphe/extension/youtube/patches/utils/FlyoutUtils.java
++++ b/extensions/youtube/src/main/java/app/morphe/extension/youtube/patches/utils/FlyoutUtils.java
+@@ -61,6 +61,8 @@ import app.morphe.extension.shared.patches.glassmenus.GlassMenusPatch;
+ import app.morphe.extension.shared.theme.ThemeUtils;
+ import app.morphe.extension.shared.ui.CustomDialog;
+ import app.morphe.extension.shared.ui.Dim;
++import app.morphe.extension.youtube.blocklist.BlocklistCollaborators;
++import app.morphe.extension.youtube.blocklist.BlocklistFlyout;
+ import app.morphe.extension.youtube.patches.AddToQueuePatch;
+ import app.morphe.extension.youtube.patches.FeedVideoActionsPatch;
+ import app.morphe.extension.youtube.patches.LocalQueuePatch;
+@@ -145,6 +147,10 @@ public final class FlyoutUtils {
+          * Minimum height in items, so a part of the next item is visible when the items scroll.
+          */
+         private static final float MIN_VISIBLE_ITEMS = 1.5f;
++        /**
++         * Number of injected items that are never cut, whatever the room of the menu.
++         */
++        private static final int MIN_WHOLE_ITEMS = 3;
+ 
+         private final LinearLayout itemsContainer;
+         private final ViewGroup menuContainer;
+@@ -466,7 +472,15 @@ public final class FlyoutUtils {
+          */
+         private int getMinHeight() {
+             View firstItem = itemsContainer.getChildAt(0);
+-            return firstItem == null ? 0 : (int) (firstItem.getMeasuredHeight() * MIN_VISIBLE_ITEMS);
++            if (firstItem == null) return 0;
++
++            // Up to this many items are always shown whole: a button cut in half, such as
++            // "Block channel" on a menu that has little room, looks like a bug.
++            int height = 0;
++            for (int i = 0, count = Math.min(itemsContainer.getChildCount(), MIN_WHOLE_ITEMS); i < count; i++) {
++                height += itemsContainer.getChildAt(i).getMeasuredHeight();
++            }
++            return Math.max(height, (int) (firstItem.getMeasuredHeight() * MIN_VISIBLE_ITEMS));
+         }
+ 
+         /**
+@@ -875,6 +889,7 @@ public final class FlyoutUtils {
+             OnTheGoPatch.onFlyoutCreated();
+         }
+         flyoutDialog = dialog;
++        BlocklistCollaborators.onSheetShown(dialog);
+ 
+         Window window = dialog.getWindow();
+         if (window != null) {
+@@ -1150,6 +1165,8 @@ public final class FlyoutUtils {
+             }
+ 
+             nextButtonIndex = ChannelWhitelist.addFlyoutButtons(flyoutPanel, nextButtonIndex, isMyTabHistoryFlyout);
++
++            nextButtonIndex = BlocklistFlyout.addFlyoutButton(flyoutPanel, nextButtonIndex, isMyTabHistoryFlyout);
+         } else if (PlaylistCleanupPatch.isPatchIncluded()) {
+             nextButtonIndex = PlaylistCleanupPatch.addFlyoutButton(flyoutPanel, nextButtonIndex);
+         }
+diff --git a/extensions/youtube/src/main/java/app/morphe/extension/youtube/settings/Settings.java b/extensions/youtube/src/main/java/app/morphe/extension/youtube/settings/Settings.java
+index cba9e10..b5242f1 100644
+--- a/extensions/youtube/src/main/java/app/morphe/extension/youtube/settings/Settings.java
++++ b/extensions/youtube/src/main/java/app/morphe/extension/youtube/settings/Settings.java
+@@ -353,6 +353,21 @@ public class Settings extends SharedYouTubeSettings {
+     public static final BooleanSetting HIDE_FILTER_BAR_IN_RELATED_VIDEOS = new BooleanSetting("morphe_hide_filter_bar_in_related_videos", FALSE, true);
+     public static final BooleanSetting HIDE_FILTER_BAR_IN_SEARCH = new BooleanSetting("morphe_hide_filter_bar_in_search", FALSE, true);
+ 
++    // Blocklist (blocked channels and words)
++    public static final BooleanSetting BLOCKLIST_ENABLED = new BooleanSetting("morphe_blocklist_enabled", FALSE);
++    public static final StringSetting BLOCKLIST_CHANNELS = new StringSetting("morphe_blocklist_channels", "", true, parent(BLOCKLIST_ENABLED));
++    public static final StringSetting BLOCKLIST_WORDS = new StringSetting("morphe_blocklist_words", "", true, parent(BLOCKLIST_ENABLED));
++    /** Blocked channels as JSON (id, name, logo, on/off), written by the blocklist screen. */
++    public static final StringSetting BLOCKLIST_CHANNEL_DATA = new StringSetting("morphe_blocklist_channel_data", "[]");
++    /** How many components the blocklist hid, per place, as JSON. */
++    public static final StringSetting BLOCKLIST_STATS = new StringSetting("morphe_blocklist_stats", "{}");
++    /** The version of {@link #BLOCKLIST_CHANNEL_DATA} from before its last change. */
++    public static final StringSetting BLOCKLIST_CHANNEL_BACKUP = new StringSetting("morphe_blocklist_channel_backup", "[]");
++    /** One log line for every hidden card. */
++    public static final BooleanSetting BLOCKLIST_LOG_DETAILED = new BooleanSetting("morphe_blocklist_log_detailed", FALSE);
++    /** Blocking a channel also adds its name to the blocked words. */
++    public static final BooleanSetting BLOCKLIST_NAME_AS_WORD = new BooleanSetting("morphe_blocklist_name_as_word", FALSE);
++
+     // Keyword filter (Feed)
+     public static final BooleanSetting HIDE_KEYWORD_CONTENT_COMMENTS = new BooleanSetting("morphe_hide_keyword_content_comments", FALSE);
+     public static final BooleanSetting HIDE_KEYWORD_CONTENT_HOME = new BooleanSetting("morphe_hide_keyword_content_home", FALSE);
+diff --git a/extensions/youtube/src/main/java/app/morphe/extension/youtube/settings/YouTubeActivityHook.java b/extensions/youtube/src/main/java/app/morphe/extension/youtube/settings/YouTubeActivityHook.java
+index 5628d02..3bd9588 100644
+--- a/extensions/youtube/src/main/java/app/morphe/extension/youtube/settings/YouTubeActivityHook.java
++++ b/extensions/youtube/src/main/java/app/morphe/extension/youtube/settings/YouTubeActivityHook.java
+@@ -33,6 +33,7 @@ import app.morphe.extension.shared.settings.BaseActivityHook;
+ import app.morphe.extension.shared.settings.SharedYouTubeSettings;
+ import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
+ import app.morphe.extension.shared.spoof.SpoofAppVersionPatch;
++import app.morphe.extension.youtube.blocklist.BlocklistFragment;
+ import app.morphe.extension.youtube.patches.VersionCheckPatch;
+ import app.morphe.extension.youtube.settings.assistant.YouTubeSettingsAssistantHost;
+ import app.morphe.extension.youtube.settings.preference.YouTubePreferenceFragment;
+@@ -71,9 +72,16 @@ public class YouTubeActivityHook extends BaseActivityHook {
+      * Injection point.
+      */
+     public static void initialize(Activity parentActivity) {
+-        BaseActivityHook.initialize(new YouTubeActivityHook(), parentActivity);
++        YouTubeActivityHook hook = new YouTubeActivityHook();
++        hook.blocklistMode = MORPHE_BLOCKLIST_INTENT.equals(parentActivity.getIntent().getDataString());
++        BaseActivityHook.initialize(hook, parentActivity);
+     }
+ 
++    /**
++     * True if the activity was opened by the blocklist entry of the settings, and not the Morphe one.
++     */
++    private boolean blocklistMode;
++
+     /**
+      * Opens the Morphe settings.
+      *
+@@ -164,6 +172,8 @@ public class YouTubeActivityHook extends BaseActivityHook {
+             if (SettingsAssistantPatch.isPatchIncluded()) {
+                 YouTubeSettingsAssistantHost.attach(activity, searchViewController);
+             }
++        } else if (fragment instanceof BlocklistFragment) {
++            ((BlocklistFragment) fragment).onToolbarReady(toolbar);
+         }
+     }
+ 
+@@ -172,7 +182,7 @@ public class YouTubeActivityHook extends BaseActivityHook {
+      */
+     @Override
+     protected PreferenceFragment createPreferenceFragment() {
+-        return new YouTubePreferenceFragment();
++        return blocklistMode ? new BlocklistFragment() : new YouTubePreferenceFragment();
+     }
+ 
+     /**
+diff --git a/patches/src/main/kotlin/app/morphe/patches/shared/misc/settings/SettingsPatch.kt b/patches/src/main/kotlin/app/morphe/patches/shared/misc/settings/SettingsPatch.kt
+index 303fb54..b42d70f 100644
+--- a/patches/src/main/kotlin/app/morphe/patches/shared/misc/settings/SettingsPatch.kt
++++ b/patches/src/main/kotlin/app/morphe/patches/shared/misc/settings/SettingsPatch.kt
+@@ -27,6 +27,7 @@ import app.morphe.util.ResourceGroup
+ import app.morphe.util.copyResources
+ 
+ const val MORPHE_SETTINGS_INTENT = "morphe_settings_intent"
++const val MORPHE_BLOCKLIST_INTENT = "morphe_blocklist_intent"
+ 
+ private var lightThemeColor : String? = null
+ private var darkThemeColor : String? = null
+diff --git a/patches/src/main/kotlin/app/morphe/patches/youtube/misc/settings/SettingsPatch.kt b/patches/src/main/kotlin/app/morphe/patches/youtube/misc/settings/SettingsPatch.kt
+index cc57c42..958b5a3 100644
+--- a/patches/src/main/kotlin/app/morphe/patches/youtube/misc/settings/SettingsPatch.kt
++++ b/patches/src/main/kotlin/app/morphe/patches/youtube/misc/settings/SettingsPatch.kt
+@@ -33,6 +33,7 @@ import app.morphe.patches.shared.layout.branding.addLicensePatch
+ import app.morphe.patches.shared.misc.announcements.patchesUpdateNoticePatch
+ import app.morphe.patches.shared.misc.checks.experimentalAppNoticePatch
+ import app.morphe.patches.shared.misc.initialization.initializationPatch
++import app.morphe.patches.shared.misc.settings.MORPHE_BLOCKLIST_INTENT
+ import app.morphe.patches.shared.misc.settings.MORPHE_SETTINGS_INTENT
+ import app.morphe.patches.shared.misc.settings.SETTINGS_NAME_PREFERENCE_KEY
+ import app.morphe.patches.shared.misc.settings.customSettingsNameInstructions
+@@ -50,6 +51,8 @@ import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
+ import app.morphe.patches.shared.misc.settings.preference.TextPreference
+ import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPreferenceCategory
+ import app.morphe.patches.shared.misc.settings.settingsPatch
++import app.morphe.patches.shared.misc.settingsmenu.PreferenceGroupFindPreferenceFingerprint
++import app.morphe.patches.shared.misc.settingsmenu.PreferenceSetTitleFingerprint
+ import app.morphe.patches.util.resource.BaseResource
+ import app.morphe.patches.youtube.misc.commandrouter.commandRouterHookPatch
+ import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
+@@ -106,6 +109,14 @@ private val settingsResourcePatch = patch {
+                     intent = newIntent(MORPHE_SETTINGS_INTENT)
+                 ) to "settings_fragment",
+ 
++                // Quick access to the blocklist, next to the Morphe entry.
++                IntentPreference(
++                    key = "morphe_blocklist_root",
++                    titleKey = "morphe_blocklist_root_title",
++                    summaryKey = null,
++                    intent = newIntent(MORPHE_BLOCKLIST_INTENT)
++                ) to "settings_fragment",
++
+                 object : PreferenceCategory(
+                     titleKey = "morphe_settings_title",
+                     layout = "@layout/preference_group_title",
+@@ -120,6 +131,15 @@ private val settingsResourcePatch = patch {
+                             icon = "@drawable/morphe_settings_icon_dynamic",
+                             layout = "@layout/preference_with_icon",
+                             intent = newIntent(MORPHE_SETTINGS_INTENT)
++                        ),
++                        IntentPreference(
++                            key = "morphe_blocklist_root",
++                            titleKey = "morphe_blocklist_root_title",
++                            summaryKey = null,
++                            // The padlock of YouTube itself, so it matches the other icons.
++                            icon = "@drawable/yt_outline_lock_vd_theme_24",
++                            layout = "@layout/preference_with_icon",
++                            intent = newIntent(MORPHE_BLOCKLIST_INTENT)
+                         )
+                     )
+                 ) {
+@@ -380,6 +400,22 @@ val settingsPatch = patch(
+             )
+         }
+ 
++        // The blocklist entry declares its English title in XML: give it the translated one once inflated.
++        addPreferenceScreenHook(2) { screenRegister, (preferenceRegister, nameRegister) ->
++            """
++                invoke-static { }, Lapp/morphe/extension/youtube/blocklist/BlocklistFragment;->getRootTitle()Ljava/lang/String;
++                move-result-object $nameRegister
++                if-eqz $screenRegister, :blocklist_title_exit
++                const-string $preferenceRegister, "morphe_blocklist_root"
++                invoke-virtual { $screenRegister, $preferenceRegister }, ${PreferenceGroupFindPreferenceFingerprint.method}
++                move-result-object $preferenceRegister
++                if-eqz $preferenceRegister, :blocklist_title_exit
++                invoke-virtual { $preferenceRegister, $nameRegister }, ${PreferenceSetTitleFingerprint.method}
++                :blocklist_title_exit
++                nop
++            """
++        }
++
+         // Show the extension messages in the YouTube snackbar instead of a toast,
+         // by running the command a server response shows a snackbar with.
+         YouTubeActivityOnCreateFingerprint.method.addInstruction(
+diff --git a/patches/src/main/resources/addresources/values-fr-rFR/youtube/strings.xml b/patches/src/main/resources/addresources/values-fr-rFR/youtube/strings.xml
+index c826f3f..2ffb113 100644
+--- a/patches/src/main/resources/addresources/values-fr-rFR/youtube/strings.xml
++++ b/patches/src/main/resources/addresources/values-fr-rFR/youtube/strings.xml
+@@ -2722,4 +2722,73 @@ Appuyez ici pour ouvrir OpenRouter.ai"</string>
+   <string name="morphe_youtube_builtin_search_history_title">Historique de recherche</string>
+   <string name="morphe_youtube_builtin_search_history_path">Paramètres &gt; Historique &amp; confidentialité &gt; Suspendre / Effacer l\'historique de recherche</string>
+   <string name="morphe_youtube_builtin_search_history_does">Suspend ou efface votre historique de recherche.</string>
++
++    <!-- Blocklist (youtube-block-channel-patch-for-morphe) -->
++    <string name="morphe_blocklist_saved_title">🛡️ Ta liste a masqué %1$s vidéos dans tes recommandations. Si tu les avais toutes regardées : environ %2$s de ta vie.</string>
++    <string name="morphe_blocklist_saved_hours">%1$d heures</string>
++    <string name="morphe_blocklist_saved_days">%1$d jours</string>
++    <string name="morphe_blocklist_saved_lotr">De quoi regarder le Seigneur des anneaux en version longue %1$d fois.</string>
++    <string name="morphe_blocklist_saved_tokyo">Soit %1$d allers-retours Paris–Tokyo en avion à regarder le plafond.</string>
++    <string name="morphe_blocklist_saved_zelda">Assez pour finir Zelda %1$d fois… ah non, c\'est bloqué aussi.</string>
++    <string name="morphe_blocklist_saved_sleep">Ou %1$d nuits de sommeil complètes. Ton lit te remercie.</string>
++    <string name="morphe_blocklist_name_as_word">Bloquer aussi le nom de la chaîne comme mot quand je bloque une chaîne</string>
++    <string name="morphe_blocklist_log_detailed">Journal détaillé (une ligne par vidéo masquée)</string>
++    <string name="morphe_blocklist_alert_toast">⚠️ Liste de blocage : rien n\'a été masqué depuis le lancement. YouTube a peut-être changé quelque chose, regarde le Journal.</string>
++    <string name="morphe_blocklist_search_empty_toast">🙈 Aucun résultat visible : %1$s vidéos d\'affilée masquées par ta liste de blocage. Rien à voir ici, circule !</string>
++    <string name="morphe_blocklist_search_block_title">Aucun résultat trouvé</string>
++    <string name="morphe_blocklist_search_block_reason">Normal : « %1$s » est dans ta liste de blocage.</string>
++    <string name="morphe_blocklist_search_block_stats">Ta liste bloque %2$d chaînes et %3$d mots, et t\'a déjà épargné %1$s vidéos.</string>
++    <string name="morphe_blocklist_search_block_joke_1">Tu voulais vraiment te spoiler ? On t\'a sauvé de toi-même. 😌</string>
++    <string name="morphe_blocklist_search_block_joke_2">Il n\'y a rien à voir ici. Circulez. 👮</string>
++    <string name="morphe_blocklist_search_block_joke_3">Toi d\'il y a quelques semaines a dit non. Écoute-le. 🫡</string>
++    <string name="morphe_blocklist_search_block_joke_4">À la place, tu pourrais boire un verre d\'eau. 💧</string>
++    <string name="morphe_blocklist_root_title">Liste de blocage</string>
++    <!-- layout.blocklist.blocklistPatch -->
++    <string name="morphe_blocklist_screen_title">Liste de blocage</string>
++    <string name="morphe_blocklist_enabled_title">Activer la liste de blocage</string>
++    <string name="morphe_blocklist_tab_search">Rechercher</string>
++    <string name="morphe_blocklist_tab_blocked">Bloquées</string>
++    <string name="morphe_blocklist_tab_words">Mots</string>
++    <string name="morphe_blocklist_search_hint">Rechercher une chaîne</string>
++    <string name="morphe_blocklist_search_start">Tape le nom d\'une chaîne pour la trouver</string>
++    <string name="morphe_blocklist_search_loading">Recherche en cours…</string>
++    <string name="morphe_blocklist_search_none">Aucune chaîne trouvée</string>
++    <string name="morphe_blocklist_search_error">La recherche a échoué. Vérifie ta connexion.</string>
++    <string name="morphe_blocklist_block_button">Bloquer (%1$d)</string>
++    <string name="morphe_blocklist_already_blocked">Déjà bloquée</string>
++    <string name="morphe_blocklist_blocked_empty">"Aucune chaîne bloquée pour l\'instant
++    Utilise l\'onglet Rechercher, ou le bouton Bloquer la chaîne dans le menu d\'une vidéo"</string>
++    <string name="morphe_blocklist_blocked_hint">Décoche une chaîne pour revoir ses vidéos</string>
++    <string name="morphe_blocklist_words_hint">Un mot à masquer dans les titres</string>
++    <string name="morphe_blocklist_words_add">Ajouter</string>
++    <string name="morphe_blocklist_words_empty">Aucun mot bloqué pour l\'instant</string>
++    <string name="morphe_blocklist_word_invalid">Un mot doit faire au moins 3 caractères et ne pas être déjà dans la liste</string>
++    <string name="morphe_blocklist_remove">Retirer</string>
++    <string name="morphe_blocklist_channels_blocked_toast">%1$d chaîne(s) bloquée(s)</string>
++    <string name="morphe_blocklist_flyout_block">Bloquer la chaîne</string>
++    <string name="morphe_blocklist_related_title">Autres chaînes de %1$s</string>
++    <string name="morphe_blocklist_related_hint">La même personne a peut-être d\'autres chaînes. Coche celles à bloquer aussi.</string>
++    <string name="morphe_blocklist_related_block">Bloquer la sélection</string>
++    <string name="morphe_blocklist_related_no">Non merci</string>
++    <string name="morphe_blocklist_collab_block_one">Bloquer cette chaîne</string>
++    <string name="morphe_blocklist_collab_block_all">Bloquer les %1$d chaînes</string>
++    <string name="morphe_blocklist_collab_failed">Chaîne introuvable, réessaie</string>
++    <string name="morphe_blocklist_flyout_unblock">Débloquer la chaîne</string>
++    <string name="morphe_blocklist_flyout_blocked_toast">%1$s bloquée</string>
++    <string name="morphe_blocklist_flyout_unblocked_toast">%1$s débloquée</string>
++    <string name="morphe_blocklist_channel_blocked_toast">Chaîne bloquée</string>
++    <string name="morphe_blocklist_tab_log">Journal</string>
++    <string name="morphe_blocklist_log_intro">"Ce que la liste de blocage a fait, gardé uniquement sur cet appareil. Il ne contient ni titres de vidéos ni noms de chaînes. Exporte-le si quelque chose passe à travers ou cesse de marcher après une mise à jour."</string>
++    <string name="morphe_blocklist_log_export_button">Exporter le journal</string>
++    <string name="morphe_blocklist_log_clear_button">Effacer le journal</string>
++    <string name="morphe_blocklist_log_exported_toast">Journal exporté</string>
++    <string name="morphe_blocklist_log_cleared_toast">Journal effacé</string>
++    <string name="morphe_blocklist_export_button">Exporter la liste</string>
++    <string name="morphe_blocklist_import_button">Importer une liste</string>
++    <string name="morphe_blocklist_restore_button">Restaurer la sauvegarde</string>
++    <string name="morphe_blocklist_export_done_toast">Liste exportée</string>
++    <string name="morphe_blocklist_import_done_toast">%1$d chaîne(s) et %2$d mot(s) ajouté(s)</string>
++    <string name="morphe_blocklist_import_invalid_toast">Ce fichier n\'est pas une liste de blocage</string>
++    <string name="morphe_blocklist_export_failed_toast">Le fichier n\'a pas pu être lu ou écrit</string>
++    <string name="morphe_blocklist_restore_done_toast">%1$d chaîne(s) restaurée(s)</string>
+ </resources>
+diff --git a/patches/src/main/resources/addresources/values/youtube/strings.xml b/patches/src/main/resources/addresources/values/youtube/strings.xml
+index a3b2872..3eb428e 100644
+--- a/patches/src/main/resources/addresources/values/youtube/strings.xml
++++ b/patches/src/main/resources/addresources/values/youtube/strings.xml
+@@ -2918,4 +2918,74 @@ Tap here to open OpenRouter.ai"</string>
+     <string name="morphe_youtube_builtin_search_history_title">Search history</string>
+     <string name="morphe_youtube_builtin_search_history_path">Settings > History &amp; privacy > Pause / Clear search history</string>
+     <string name="morphe_youtube_builtin_search_history_does">Pauses or clears your search history.</string>
++
++    <!-- Blocklist (youtube-block-channel-patch-for-morphe) -->
++    <string name="morphe_blocklist_saved_title">🛡️ Your list hid %1$s videos from your recommendations. Had you watched them all: about %2$s of your life.</string>
++    <string name="morphe_blocklist_saved_hours">%1$d hours</string>
++    <string name="morphe_blocklist_saved_days">%1$d days</string>
++    <string name="morphe_blocklist_saved_lotr">Enough to watch the extended Lord of the Rings %1$d times.</string>
++    <string name="morphe_blocklist_saved_tokyo">That is %1$d round trips Paris–Tokyo staring at the ceiling.</string>
++    <string name="morphe_blocklist_saved_zelda">Enough to finish Zelda %1$d times… oh wait, that is blocked too.</string>
++    <string name="morphe_blocklist_saved_sleep">Or %1$d full nights of sleep. Your bed says thanks.</string>
++    <string name="morphe_blocklist_name_as_word">Also block the channel name as a word when blocking a channel</string>
++    <string name="morphe_blocklist_log_detailed">Detailed log (one line per hidden video)</string>
++    <string name="morphe_blocklist_alert_toast">⚠️ Blocklist: nothing was hidden since the app started. YouTube may have changed something, check the Log.</string>
++    <string name="morphe_blocklist_search_empty_toast">🙈 No visible results: %1$s videos in a row hidden by your blocklist. Nothing to see here!</string>
++    <string name="morphe_blocklist_search_block_title">No results found</string>
++    <string name="morphe_blocklist_search_block_reason">Expected: \"%1$s\" is in your blocklist.</string>
++    <string name="morphe_blocklist_search_block_stats">Your list blocks %2$d channels and %3$d words, and has already spared you %1$s videos.</string>
++    <string name="morphe_blocklist_search_block_joke_1">Did you really want spoilers? We saved you from yourself. 😌</string>
++    <string name="morphe_blocklist_search_block_joke_2">Nothing to see here. Move along. 👮</string>
++    <string name="morphe_blocklist_search_block_joke_3">Past you said no. Listen to past you. 🫡</string>
++    <string name="morphe_blocklist_search_block_joke_4">You could drink a glass of water instead. 💧</string>
++    <string name="morphe_blocklist_root_title">Blocklist</string>
++    <!-- layout.blocklist.blocklistPatch -->
++    <string name="morphe_blocklist_screen_title">Blocklist</string>
++    <string name="morphe_blocklist_enabled_title">Enable blocklist</string>
++    <string name="morphe_blocklist_tab_search">Search</string>
++    <string name="morphe_blocklist_tab_blocked">Blocked</string>
++    <string name="morphe_blocklist_tab_words">Words</string>
++    <string name="morphe_blocklist_search_hint">Search for a channel</string>
++    <string name="morphe_blocklist_search_start">Type the name of a channel to find it</string>
++    <string name="morphe_blocklist_search_loading">Searching…</string>
++    <string name="morphe_blocklist_search_none">No channel found</string>
++    <string name="morphe_blocklist_search_error">Search failed. Check your connection.</string>
++    <string name="morphe_blocklist_block_button">Block (%1$d)</string>
++    <string name="morphe_blocklist_already_blocked">Already blocked</string>
++    <string name="morphe_blocklist_blocked_empty">"No blocked channels yet
++    Use the Search tab, or the Block channel button in the menu of a video"</string>
++    <string name="morphe_blocklist_blocked_hint">Uncheck a channel to see its videos again</string>
++    <string name="morphe_blocklist_words_hint">A word to hide in titles</string>
++    <string name="morphe_blocklist_words_add">Add</string>
++    <string name="morphe_blocklist_words_empty">No blocked words yet</string>
++    <string name="morphe_blocklist_word_invalid">A word needs at least 3 characters and must not be in the list already</string>
++    <string name="morphe_blocklist_remove">Remove</string>
++    <string name="morphe_blocklist_channels_blocked_toast">%1$d channel(s) blocked</string>
++    <string name="morphe_blocklist_flyout_block">Block channel</string>
++    <string name="morphe_blocklist_related_title">Other channels of %1$s</string>
++    <string name="morphe_blocklist_related_hint">The same person may have other channels. Tick the ones to block too.</string>
++    <string name="morphe_blocklist_related_block">Block selection</string>
++    <string name="morphe_blocklist_related_no">No thanks</string>
++    <string name="morphe_blocklist_collab_block_one">Block this channel</string>
++    <string name="morphe_blocklist_collab_block_all">Block all %1$d channels</string>
++    <string name="morphe_blocklist_collab_failed">Could not find this channel, try again</string>
++    <string name="morphe_blocklist_flyout_unblock">Unblock channel</string>
++    <string name="morphe_blocklist_flyout_blocked_toast">%1$s blocked</string>
++    <string name="morphe_blocklist_flyout_unblocked_toast">%1$s unblocked</string>
++    <string name="morphe_blocklist_channel_blocked_toast">Blocked channel</string>
++    <string name="morphe_blocklist_tab_log">Log</string>
++    <string name="morphe_blocklist_log_intro">"What the blocklist did, kept on this device only. It holds no video titles and no channel names. Export it if something is missed or stops working after an update."</string>
++    <string name="morphe_blocklist_log_export_button">Export the log</string>
++    <string name="morphe_blocklist_log_clear_button">Clear the log</string>
++    <string name="morphe_blocklist_log_exported_toast">Log exported</string>
++    <string name="morphe_blocklist_log_cleared_toast">Log cleared</string>
++    <string name="morphe_blocklist_export_button">Export the list</string>
++    <string name="morphe_blocklist_import_button">Import a list</string>
++    <string name="morphe_blocklist_restore_button">Restore the backup</string>
++    <string name="morphe_blocklist_export_done_toast">List exported</string>
++    <string name="morphe_blocklist_import_done_toast">Added %1$d channel(s) and %2$d word(s)</string>
++    <string name="morphe_blocklist_import_invalid_toast">This file is not a blocklist</string>
++    <string name="morphe_blocklist_export_failed_toast">The file could not be read or written</string>
++    <string name="morphe_blocklist_restore_done_toast">Restored %1$d channel(s)</string>
++    
+ </resources>
