@@ -96,6 +96,43 @@ public final class ChannelSearchClient {
             "browse?prettyPrint=false"
     ).compile();
 
+    private static final java.util.regex.Pattern VIDEO_COUNT =
+            java.util.regex.Pattern.compile("(\\d[\\d,]*) videos?\\b");
+
+    /**
+     * Blocking call, must not run on the main thread. Reads the list of the channel's uploads
+     * (its "UU" playlist), whose header gives the exact number of videos. Asked in English so the
+     * number has a known format.
+     *
+     * @return the number of public videos of the channel, or -1 if it could not be read.
+     */
+    public static long uploadsCount(@NonNull String channelId) {
+        Utils.verifyOffMainThread();
+        if (!channelId.startsWith("UC") || channelId.length() != 24) return -1;
+        try {
+            JSONObject client = new JSONObject()
+                    .put("clientName", CLIENT_NAME)
+                    .put("clientVersion", CLIENT_VERSION)
+                    .put("hl", "en")
+                    .put("gl", "US");
+            JSONObject body = new JSONObject()
+                    .put("context", new JSONObject().put("client", client))
+                    .put("browseId", "VLUU" + channelId.substring(2));
+
+            JSONObject response = ChannelSearchRoutes.fetch(
+                    BROWSE, body.toString().getBytes(StandardCharsets.UTF_8));
+            if (response == null) return -1;
+            // The number and the word can be separate runs of text: join them first.
+            String text = response.toString().replace("\"},{\"text\":\"", "");
+            java.util.regex.Matcher matcher = VIDEO_COUNT.matcher(text);
+            if (!matcher.find()) return 0; // A channel without public videos has no count.
+            return Long.parseLong(matcher.group(1).replace(",", ""));
+        } catch (Exception ex) {
+            Logger.printDebug(() -> "Uploads count failure", ex);
+            return -1;
+        }
+    }
+
     /** The "Channels" tab of a channel page, where its owner lists their other channels. */
     private static final String CHANNELS_TAB_PARAMS = "EghjaGFubmVscw%3D%3D";
 

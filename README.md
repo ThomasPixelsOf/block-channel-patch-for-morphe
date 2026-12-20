@@ -30,7 +30,8 @@ and word blocklist to the YouTube Android app.
 - **Related channels**: after blocking a creator, offers to block their other channels too.
 - **Blocked searches**: searching for a blocked word or channel shows a friendly "No results found" page
   instead of an endless loading screen.
-- **Time saved**: a (slightly cheeky) card counts the videos hidden from your recommendations.
+- **Time saved**: a (slightly cheeky) card adds up every video of the channels you blocked, growing
+  with each new block, plus the videos hidden by your words.
 - **Your data stays on your device**: export and import your list as a file; no account, no server.
 - **Watchdog**: warns you if YouTube changes something and the filter stops seeing videos.
 - **Language**: follows the language of YouTube / Morphe (English and French included; other

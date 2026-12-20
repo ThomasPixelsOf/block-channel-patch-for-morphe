@@ -487,9 +487,20 @@ public class BlocklistFragment extends PreferenceFragment {
      */
     @Nullable
     private View savedTimeCard() {
-        long[] saved = BlocklistLog.savedTime();
-        long videos = saved[0], minutes = saved[1];
-        if (videos < 10) return null;
+        // Whole catalogue of the blocked channels: grows with every channel blocked. The counts are
+        // read in the background; the card is drawn again as they arrive.
+        BlocklistVideoCounts.refresh(() -> {
+            if (tab == TAB_BLOCKED && isAdded()) renderList();
+        });
+        long[] catalogue = BlocklistVideoCounts.total();
+        long channelVideos = catalogue[0], counted = catalogue[1];
+        int channelCount = (int) catalogue[2];
+        long wordVideos = BlocklistLog.savedTime()[2];
+        if (channelVideos + wordVideos < 10) return null;
+        int wordCount = 0;
+        for (BlocklistStore.Word word : BlocklistStore.getWords()) if (word.enabled) wordCount++;
+        // Each video counts for a typical length.
+        long minutes = (channelVideos + wordVideos) * 12;
 
         long hours = minutes / 60;
         String duration = hours >= 48
@@ -506,7 +517,12 @@ public class BlocklistFragment extends PreferenceFragment {
         Object[] pick = comparisons[(int) (Math.random() * comparisons.length)];
         long times = Math.max(1, Math.round(minutes / (double) pick[0]));
 
-        String text = str("morphe_blocklist_saved_title", String.format(Locale.getDefault(), "%,d", videos), duration)
+        String text = str("morphe_blocklist_saved_title", channelCount,
+                String.format(Locale.getDefault(), "%,d", channelVideos))
+                + (counted < channelCount ? " " + str("morphe_blocklist_saved_counting", counted, channelCount) : "")
+                + "\n" + str("morphe_blocklist_saved_words", wordCount,
+                String.format(Locale.getDefault(), "%,d", wordVideos))
+                + "\n" + str("morphe_blocklist_saved_total", duration)
                 + "\n" + str((String) pick[1], times);
 
         TextView card = message(text);

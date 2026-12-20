@@ -152,7 +152,7 @@ public final class BlocklistLog {
 
     // region Unique videos, for the "time saved" card
 
-    private static final String SEEN_FILE_NAME = "blocklist-seen-v3.txt";
+    private static final String SEEN_FILE_NAME = "blocklist-seen-v4.txt";
     private static final int SEEN_MAX = 20000;
     private static final java.util.LinkedHashSet<Integer> seen = new java.util.LinkedHashSet<>();
     private static boolean seenLoaded;
@@ -169,10 +169,12 @@ public final class BlocklistLog {
      * @param isShort true for a Short, which counts for half a minute.
      */
     public static void uniqueVideo(@androidx.annotation.Nullable CharSequence description,
-                                   @androidx.annotation.Nullable byte[] buffer, boolean isShort) {
+                                   @androidx.annotation.Nullable byte[] buffer, boolean isShort, boolean byWord) {
         // The video id, read from the address of its thumbnail, tells two showings of the same video
         // apart; the description is the fallback. The raw data of a card changes every time.
-        if (BlocklistSearchBlock.onSearchPage) return; // Search results: see BlocklistSearchBlock.
+        // A search for a blocked word loads hundreds of results nobody would have watched; videos of
+        // blocked channels are counted everywhere, search included.
+        if (byWord && BlocklistSearchBlock.onSearchPage) return;
         String videoId = buffer == null ? null : videoIdOf(buffer);
         final int key;
         if (videoId != null) key = videoId.hashCode();
@@ -198,8 +200,9 @@ public final class BlocklistLog {
                 oldest.remove();
             }
             loadCounters();
-            counters.put("feed_videos", counters.getOrDefault("feed_videos", 0L) + 1);
-            counters.put("feed_minutes", counters.getOrDefault("feed_minutes", 0L) + Math.round(minutes));
+            String kind = byWord ? "word" : "channel";
+            counters.put(kind + "_videos", counters.getOrDefault(kind + "_videos", 0L) + 1);
+            counters.put(kind + "_minutes", counters.getOrDefault(kind + "_minutes", 0L) + Math.round(minutes));
             unsavedChanges++;
             if (unsavedChanges >= COUNTERS_FLUSH_EVERY) saveCounters();
         }
@@ -345,28 +348,16 @@ public final class BlocklistLog {
     );
 
     /**
-     * @return {number of videos hidden, estimated minutes they would have taken}, since the counters began.
+     * @return {videos of blocked channels, their minutes, videos hidden by a word, their minutes},
+     *         each video counted once.
      */
     public static long[] savedTime() {
-        long videos = 0;
-        double minutes = 0;
         synchronized (LOCK) {
             loadCounters();
-            // Videos counted once each, since the unique count began.
-            Long unique = counters.get("feed_videos");
-            if (unique != null) {
-                return new long[]{unique, counters.getOrDefault("feed_minutes", 0L)};
-            }
-            //noinspection ConstantValue
-            if (unique == null) return new long[]{0, 0};
-            for (Map.Entry<String, Long> entry : counters.entrySet()) {
-                Double perVideo = MINUTES_PER_PLACE.get(entry.getKey());
-                if (perVideo == null) continue;
-                videos += entry.getValue();
-                minutes += entry.getValue() * perVideo;
-            }
+            return new long[]{
+                    counters.getOrDefault("channel_videos", 0L), counters.getOrDefault("channel_minutes", 0L),
+                    counters.getOrDefault("word_videos", 0L), counters.getOrDefault("word_minutes", 0L)};
         }
-        return new long[]{videos, Math.round(minutes)};
     }
 
     /**
@@ -511,6 +502,8 @@ public final class BlocklistLog {
             counters.remove("unique_minutes");
             counters.remove("saved_videos");
             counters.remove("saved_minutes");
+            counters.remove("feed_videos");
+            counters.remove("feed_minutes");
         } catch (JSONException ex) {
             Logger.printDebug(() -> "Could not read the blocklist counters", ex);
         }

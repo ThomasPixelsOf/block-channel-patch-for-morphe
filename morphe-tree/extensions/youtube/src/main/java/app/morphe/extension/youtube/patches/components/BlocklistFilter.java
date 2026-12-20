@@ -378,7 +378,7 @@ public final class BlocklistFilter extends Filter {
                 && !place.equals("comment") && !place.equals("shelf");
         BlocklistLog.detail(place, typeOf(path));
         if (isVideo) {
-            BlocklistLog.uniqueVideo(currentAccessibility.get(), currentBuffer.get(), place.equals("short"));
+            BlocklistLog.uniqueVideo(currentAccessibility.get(), currentBuffer.get(), place.equals("short"), place.equals("word"));
         }
     }
 

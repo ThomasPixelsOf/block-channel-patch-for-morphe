@@ -129,7 +129,7 @@ public final class BlocklistSweeper {
         if (hiddenViews.put(view, Boolean.TRUE) == null) {
             BlocklistLog.hidden("sweep", "card", "");
             BlocklistLog.detail("sweep", "card");
-            BlocklistLog.uniqueVideo(description, null, false);
+            BlocklistLog.uniqueVideo(description, null, false, false);
         }
         view.setAlpha(0f);
         view.setEnabled(false);

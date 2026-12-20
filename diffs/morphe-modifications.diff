@@ -79,10 +79,10 @@ index a852589..7b2dfb3 100644
              nextButtonIndex = PlaylistCleanupPatch.addFlyoutButton(flyoutPanel, nextButtonIndex);
          }
 diff --git a/extensions/youtube/src/main/java/app/morphe/extension/youtube/settings/Settings.java b/extensions/youtube/src/main/java/app/morphe/extension/youtube/settings/Settings.java
-index cba9e10..b5242f1 100644
+index cba9e10..e918daf 100644
 --- a/extensions/youtube/src/main/java/app/morphe/extension/youtube/settings/Settings.java
 +++ b/extensions/youtube/src/main/java/app/morphe/extension/youtube/settings/Settings.java
-@@ -353,6 +353,21 @@ public class Settings extends SharedYouTubeSettings {
+@@ -353,6 +353,23 @@ public class Settings extends SharedYouTubeSettings {
      public static final BooleanSetting HIDE_FILTER_BAR_IN_RELATED_VIDEOS = new BooleanSetting("morphe_hide_filter_bar_in_related_videos", FALSE, true);
      public static final BooleanSetting HIDE_FILTER_BAR_IN_SEARCH = new BooleanSetting("morphe_hide_filter_bar_in_search", FALSE, true);
  
@@ -96,6 +96,8 @@ index cba9e10..b5242f1 100644
 +    public static final StringSetting BLOCKLIST_STATS = new StringSetting("morphe_blocklist_stats", "{}");
 +    /** The version of {@link #BLOCKLIST_CHANNEL_DATA} from before its last change. */
 +    public static final StringSetting BLOCKLIST_CHANNEL_BACKUP = new StringSetting("morphe_blocklist_channel_backup", "[]");
++    /** Number of videos of each blocked channel: {"UC…": {"videos": n, "at": time}}. */
++    public static final StringSetting BLOCKLIST_VIDEO_COUNTS = new StringSetting("morphe_blocklist_video_counts", "{}");
 +    /** One log line for every hidden card. */
 +    public static final BooleanSetting BLOCKLIST_LOG_DETAILED = new BooleanSetting("morphe_blocklist_log_detailed", FALSE);
 +    /** Blocking a channel also adds its name to the blocked words. */
@@ -240,16 +242,19 @@ index cc57c42..958b5a3 100644
          // by running the command a server response shows a snackbar with.
          YouTubeActivityOnCreateFingerprint.method.addInstruction(
 diff --git a/patches/src/main/resources/addresources/values-fr-rFR/youtube/strings.xml b/patches/src/main/resources/addresources/values-fr-rFR/youtube/strings.xml
-index c826f3f..2ffb113 100644
+index c826f3f..f9cc8f3 100644
 --- a/patches/src/main/resources/addresources/values-fr-rFR/youtube/strings.xml
 +++ b/patches/src/main/resources/addresources/values-fr-rFR/youtube/strings.xml
-@@ -2722,4 +2722,73 @@ Appuyez ici pour ouvrir OpenRouter.ai"</string>
+@@ -2722,4 +2722,76 @@ Appuyez ici pour ouvrir OpenRouter.ai"</string>
    <string name="morphe_youtube_builtin_search_history_title">Historique de recherche</string>
    <string name="morphe_youtube_builtin_search_history_path">Paramètres &gt; Historique &amp; confidentialité &gt; Suspendre / Effacer l\'historique de recherche</string>
    <string name="morphe_youtube_builtin_search_history_does">Suspend ou efface votre historique de recherche.</string>
 +
 +    <!-- Blocklist (youtube-block-channel-patch-for-morphe) -->
-+    <string name="morphe_blocklist_saved_title">🛡️ Ta liste a masqué %1$s vidéos dans tes recommandations. Si tu les avais toutes regardées : environ %2$s de ta vie.</string>
++    <string name="morphe_blocklist_saved_title">🛡️ Tes %1$d chaînes bloquées totalisent %2$s vidéos que tu ne verras plus.</string>
++    <string name="morphe_blocklist_saved_counting">(comptage en cours : %1$d/%2$d)</string>
++    <string name="morphe_blocklist_saved_words">🔤 Tes %1$d mots bloqués en ont masqué %2$s de plus.</string>
++    <string name="morphe_blocklist_saved_total">⏳ Si tu les avais toutes regardées : environ %1$s de ta vie.</string>
 +    <string name="morphe_blocklist_saved_hours">%1$d heures</string>
 +    <string name="morphe_blocklist_saved_days">%1$d jours</string>
 +    <string name="morphe_blocklist_saved_lotr">De quoi regarder le Seigneur des anneaux en version longue %1$d fois.</string>
@@ -318,16 +323,19 @@ index c826f3f..2ffb113 100644
 +    <string name="morphe_blocklist_restore_done_toast">%1$d chaîne(s) restaurée(s)</string>
  </resources>
 diff --git a/patches/src/main/resources/addresources/values/youtube/strings.xml b/patches/src/main/resources/addresources/values/youtube/strings.xml
-index a3b2872..3eb428e 100644
+index a3b2872..cb2adab 100644
 --- a/patches/src/main/resources/addresources/values/youtube/strings.xml
 +++ b/patches/src/main/resources/addresources/values/youtube/strings.xml
-@@ -2918,4 +2918,74 @@ Tap here to open OpenRouter.ai"</string>
+@@ -2918,4 +2918,77 @@ Tap here to open OpenRouter.ai"</string>
      <string name="morphe_youtube_builtin_search_history_title">Search history</string>
      <string name="morphe_youtube_builtin_search_history_path">Settings > History &amp; privacy > Pause / Clear search history</string>
      <string name="morphe_youtube_builtin_search_history_does">Pauses or clears your search history.</string>
 +
 +    <!-- Blocklist (youtube-block-channel-patch-for-morphe) -->
-+    <string name="morphe_blocklist_saved_title">🛡️ Your list hid %1$s videos from your recommendations. Had you watched them all: about %2$s of your life.</string>
++    <string name="morphe_blocklist_saved_title">🛡️ Your %1$d blocked channels add up to %2$s videos you will never see.</string>
++    <string name="morphe_blocklist_saved_counting">(counting: %1$d/%2$d)</string>
++    <string name="morphe_blocklist_saved_words">🔤 Your %1$d blocked words hid %2$s more.</string>
++    <string name="morphe_blocklist_saved_total">⏳ Had you watched them all: about %1$s of your life.</string>
 +    <string name="morphe_blocklist_saved_hours">%1$d hours</string>
 +    <string name="morphe_blocklist_saved_days">%1$d days</string>
 +    <string name="morphe_blocklist_saved_lotr">Enough to watch the extended Lord of the Rings %1$d times.</string>
