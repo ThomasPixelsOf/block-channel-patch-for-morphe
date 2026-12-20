@@ -242,10 +242,10 @@ index cc57c42..958b5a3 100644
          // by running the command a server response shows a snackbar with.
          YouTubeActivityOnCreateFingerprint.method.addInstruction(
 diff --git a/patches/src/main/resources/addresources/values-fr-rFR/youtube/strings.xml b/patches/src/main/resources/addresources/values-fr-rFR/youtube/strings.xml
-index c826f3f..f9cc8f3 100644
+index c826f3f..c7e566e 100644
 --- a/patches/src/main/resources/addresources/values-fr-rFR/youtube/strings.xml
 +++ b/patches/src/main/resources/addresources/values-fr-rFR/youtube/strings.xml
-@@ -2722,4 +2722,76 @@ Appuyez ici pour ouvrir OpenRouter.ai"</string>
+@@ -2722,4 +2722,77 @@ Appuyez ici pour ouvrir OpenRouter.ai"</string>
    <string name="morphe_youtube_builtin_search_history_title">Historique de recherche</string>
    <string name="morphe_youtube_builtin_search_history_path">Paramètres &gt; Historique &amp; confidentialité &gt; Suspendre / Effacer l\'historique de recherche</string>
    <string name="morphe_youtube_builtin_search_history_does">Suspend ou efface votre historique de recherche.</string>
@@ -253,14 +253,16 @@ index c826f3f..f9cc8f3 100644
 +    <!-- Blocklist (youtube-block-channel-patch-for-morphe) -->
 +    <string name="morphe_blocklist_saved_title">🛡️ Tes %1$d chaînes bloquées totalisent %2$s vidéos que tu ne verras plus.</string>
 +    <string name="morphe_blocklist_saved_counting">(comptage en cours : %1$d/%2$d)</string>
++    <string name="morphe_blocklist_saved_length">⏱️ Mises bout à bout, les vidéos de ces chaînes durent environ %1$s (d\'après leurs vraies durées).</string>
 +    <string name="morphe_blocklist_saved_words">🔤 Tes %1$d mots bloqués en ont masqué %2$s de plus.</string>
 +    <string name="morphe_blocklist_saved_total">⏳ Si tu les avais toutes regardées : environ %1$s de ta vie.</string>
 +    <string name="morphe_blocklist_saved_hours">%1$d heures</string>
++    <string name="morphe_blocklist_saved_years">%1$s ans</string>
 +    <string name="morphe_blocklist_saved_days">%1$d jours</string>
-+    <string name="morphe_blocklist_saved_lotr">De quoi regarder le Seigneur des anneaux en version longue %1$d fois.</string>
-+    <string name="morphe_blocklist_saved_tokyo">Soit %1$d allers-retours Paris–Tokyo en avion à regarder le plafond.</string>
-+    <string name="morphe_blocklist_saved_zelda">Assez pour finir Zelda %1$d fois… ah non, c\'est bloqué aussi.</string>
-+    <string name="morphe_blocklist_saved_sleep">Ou %1$d nuits de sommeil complètes. Ton lit te remercie.</string>
++    <string name="morphe_blocklist_saved_lotr">De quoi regarder le Seigneur des anneaux en version longue %1$s fois.</string>
++    <string name="morphe_blocklist_saved_tokyo">Soit %1$s allers-retours Paris–Tokyo en avion à regarder le plafond.</string>
++    <string name="morphe_blocklist_saved_zelda">Assez pour finir Zelda %1$s fois… ah non, c\'est bloqué aussi.</string>
++    <string name="morphe_blocklist_saved_sleep">Ou %1$s nuits de sommeil complètes. Ton lit te remercie.</string>
 +    <string name="morphe_blocklist_name_as_word">Bloquer aussi le nom de la chaîne comme mot quand je bloque une chaîne</string>
 +    <string name="morphe_blocklist_log_detailed">Journal détaillé (une ligne par vidéo masquée)</string>
 +    <string name="morphe_blocklist_alert_toast">⚠️ Liste de blocage : rien n\'a été masqué depuis le lancement. YouTube a peut-être changé quelque chose, regarde le Journal.</string>
@@ -288,7 +290,6 @@ index c826f3f..f9cc8f3 100644
 +    <string name="morphe_blocklist_already_blocked">Déjà bloquée</string>
 +    <string name="morphe_blocklist_blocked_empty">"Aucune chaîne bloquée pour l\'instant
 +    Utilise l\'onglet Rechercher, ou le bouton Bloquer la chaîne dans le menu d\'une vidéo"</string>
-+    <string name="morphe_blocklist_blocked_hint">Décoche une chaîne pour revoir ses vidéos</string>
 +    <string name="morphe_blocklist_words_hint">Un mot à masquer dans les titres</string>
 +    <string name="morphe_blocklist_words_add">Ajouter</string>
 +    <string name="morphe_blocklist_words_empty">Aucun mot bloqué pour l\'instant</string>
@@ -323,10 +324,10 @@ index c826f3f..f9cc8f3 100644
 +    <string name="morphe_blocklist_restore_done_toast">%1$d chaîne(s) restaurée(s)</string>
  </resources>
 diff --git a/patches/src/main/resources/addresources/values/youtube/strings.xml b/patches/src/main/resources/addresources/values/youtube/strings.xml
-index a3b2872..cb2adab 100644
+index a3b2872..c9f38cc 100644
 --- a/patches/src/main/resources/addresources/values/youtube/strings.xml
 +++ b/patches/src/main/resources/addresources/values/youtube/strings.xml
-@@ -2918,4 +2918,77 @@ Tap here to open OpenRouter.ai"</string>
+@@ -2918,4 +2918,78 @@ Tap here to open OpenRouter.ai"</string>
      <string name="morphe_youtube_builtin_search_history_title">Search history</string>
      <string name="morphe_youtube_builtin_search_history_path">Settings > History &amp; privacy > Pause / Clear search history</string>
      <string name="morphe_youtube_builtin_search_history_does">Pauses or clears your search history.</string>
@@ -334,14 +335,16 @@ index a3b2872..cb2adab 100644
 +    <!-- Blocklist (youtube-block-channel-patch-for-morphe) -->
 +    <string name="morphe_blocklist_saved_title">🛡️ Your %1$d blocked channels add up to %2$s videos you will never see.</string>
 +    <string name="morphe_blocklist_saved_counting">(counting: %1$d/%2$d)</string>
++    <string name="morphe_blocklist_saved_length">⏱️ Back to back, the videos of these channels last about %1$s (from their real lengths).</string>
 +    <string name="morphe_blocklist_saved_words">🔤 Your %1$d blocked words hid %2$s more.</string>
 +    <string name="morphe_blocklist_saved_total">⏳ Had you watched them all: about %1$s of your life.</string>
 +    <string name="morphe_blocklist_saved_hours">%1$d hours</string>
++    <string name="morphe_blocklist_saved_years">%1$s years</string>
 +    <string name="morphe_blocklist_saved_days">%1$d days</string>
-+    <string name="morphe_blocklist_saved_lotr">Enough to watch the extended Lord of the Rings %1$d times.</string>
-+    <string name="morphe_blocklist_saved_tokyo">That is %1$d round trips Paris–Tokyo staring at the ceiling.</string>
-+    <string name="morphe_blocklist_saved_zelda">Enough to finish Zelda %1$d times… oh wait, that is blocked too.</string>
-+    <string name="morphe_blocklist_saved_sleep">Or %1$d full nights of sleep. Your bed says thanks.</string>
++    <string name="morphe_blocklist_saved_lotr">Enough to watch the extended Lord of the Rings %1$s times.</string>
++    <string name="morphe_blocklist_saved_tokyo">That is %1$s round trips Paris–Tokyo staring at the ceiling.</string>
++    <string name="morphe_blocklist_saved_zelda">Enough to finish Zelda %1$s times… oh wait, that is blocked too.</string>
++    <string name="morphe_blocklist_saved_sleep">Or %1$s full nights of sleep. Your bed says thanks.</string>
 +    <string name="morphe_blocklist_name_as_word">Also block the channel name as a word when blocking a channel</string>
 +    <string name="morphe_blocklist_log_detailed">Detailed log (one line per hidden video)</string>
 +    <string name="morphe_blocklist_alert_toast">⚠️ Blocklist: nothing was hidden since the app started. YouTube may have changed something, check the Log.</string>
@@ -369,7 +372,6 @@ index a3b2872..cb2adab 100644
 +    <string name="morphe_blocklist_already_blocked">Already blocked</string>
 +    <string name="morphe_blocklist_blocked_empty">"No blocked channels yet
 +    Use the Search tab, or the Block channel button in the menu of a video"</string>
-+    <string name="morphe_blocklist_blocked_hint">Uncheck a channel to see its videos again</string>
 +    <string name="morphe_blocklist_words_hint">A word to hide in titles</string>
 +    <string name="morphe_blocklist_words_add">Add</string>
 +    <string name="morphe_blocklist_words_empty">No blocked words yet</string>
@@ -404,3 +406,4 @@ index a3b2872..cb2adab 100644
 +    <string name="morphe_blocklist_restore_done_toast">Restored %1$d channel(s)</string>
 +    
  </resources>
+

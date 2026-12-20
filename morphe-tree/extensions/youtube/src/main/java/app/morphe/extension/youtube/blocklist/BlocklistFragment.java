@@ -210,6 +210,9 @@ public class BlocklistFragment extends PreferenceFragment {
 
     @Override
     public void onDestroyView() {
+        BlocklistVideoCounts.setListener(null);
+        savedCardText = null;
+        savedCardProgress = null;
         handler.removeCallbacksAndMessages(null);
         searchGeneration++;
         super.onDestroyView();
@@ -481,52 +484,20 @@ public class BlocklistFragment extends PreferenceFragment {
         }
     }
 
-    /**
-     * A light-hearted card: how many videos the blocklist spared, the time it roughly equals,
-     * and a comparison picked at random so it changes each time the tab opens.
-     */
     @Nullable
+    private TextView savedCardText;
+    @Nullable
+    private android.widget.ProgressBar savedCardProgress;
+    /** The joke chosen when the card is drawn: it must not change each time a count arrives. */
+    private int savedCardJoke = -1;
+
+    /**
+     * The card on top of the Blocked tab. The video counts arrive in the background and only this
+     * card is updated: the list of channels and their logos are never redrawn by the count.
+     */
     private View savedTimeCard() {
-        // Whole catalogue of the blocked channels: grows with every channel blocked. The counts are
-        // read in the background; the card is drawn again as they arrive.
-        BlocklistVideoCounts.refresh(() -> {
-            if (tab == TAB_BLOCKED && isAdded()) renderList();
-        });
-        long[] catalogue = BlocklistVideoCounts.total();
-        long channelVideos = catalogue[0], counted = catalogue[1];
-        int channelCount = (int) catalogue[2];
-        long wordVideos = BlocklistLog.savedTime()[2];
-        if (channelVideos + wordVideos < 10) return null;
-        int wordCount = 0;
-        for (BlocklistStore.Word word : BlocklistStore.getWords()) if (word.enabled) wordCount++;
-        // Each video counts for a typical length.
-        long minutes = (channelVideos + wordVideos) * 12;
-
-        long hours = minutes / 60;
-        String duration = hours >= 48
-                ? str("morphe_blocklist_saved_days", hours / 24)
-                : str("morphe_blocklist_saved_hours", Math.max(1, hours));
-
-        // Each comparison is a unit length in minutes and the text that shows how many of them it makes.
-        Object[][] comparisons = {
-                {682.0, "morphe_blocklist_saved_lotr"},      // The Lord of the Rings, extended editions
-                {1140.0, "morphe_blocklist_saved_tokyo"},    // a flight Paris - Tokyo and back
-                {3000.0, "morphe_blocklist_saved_zelda"},    // finishing a big Zelda game
-                {480.0, "morphe_blocklist_saved_sleep"},     // a full night of sleep
-        };
-        Object[] pick = comparisons[(int) (Math.random() * comparisons.length)];
-        long times = Math.max(1, Math.round(minutes / (double) pick[0]));
-
-        String text = str("morphe_blocklist_saved_title", channelCount,
-                String.format(Locale.getDefault(), "%,d", channelVideos))
-                + (counted < channelCount ? " " + str("morphe_blocklist_saved_counting", counted, channelCount) : "")
-                + "\n" + str("morphe_blocklist_saved_words", wordCount,
-                String.format(Locale.getDefault(), "%,d", wordVideos))
-                + "\n" + str("morphe_blocklist_saved_total", duration)
-                + "\n" + str((String) pick[1], times);
-
-        TextView card = message(text);
-        card.setTextColor(foreground);
+        LinearLayout card = new LinearLayout(context);
+        card.setOrientation(LinearLayout.VERTICAL);
         GradientDrawable background = new GradientDrawable();
         background.setColor(0x223EA6FF);
         background.setCornerRadius(dp(12));
@@ -535,9 +506,80 @@ public class BlocklistFragment extends PreferenceFragment {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         params.setMargins(dp(12), dp(4), dp(12), dp(8));
         card.setLayoutParams(params);
+
+        savedCardText = message("");
+        savedCardText.setTextColor(foreground);
+        card.addView(savedCardText);
+
+        savedCardProgress = new android.widget.ProgressBar(context, null, android.R.attr.progressBarStyleHorizontal);
+        LinearLayout.LayoutParams barParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(6));
+        barParams.setMargins(dp(16), 0, dp(16), dp(12));
+        card.addView(savedCardProgress, barParams);
+
+        if (savedCardJoke < 0) savedCardJoke = (int) (Math.random() * 4);
+        BlocklistVideoCounts.setListener(() -> {
+            if (isAdded() && tab == TAB_BLOCKED) updateSavedCard();
+        });
+        updateSavedCard();
+        BlocklistVideoCounts.refresh();
         return card;
     }
 
+    private String durationText(long minutes) {
+        long hours = minutes / 60;
+        long days = hours / 24;
+        return days >= 730
+                ? str("morphe_blocklist_saved_years", String.format(Locale.getDefault(), "%,d", days / 365))
+                : hours >= 48
+                ? str("morphe_blocklist_saved_days", days)
+                : str("morphe_blocklist_saved_hours", Math.max(1, hours));
+    }
+
+    private void updateSavedCard() {
+        TextView text = savedCardText;
+        android.widget.ProgressBar bar = savedCardProgress;
+        if (text == null || bar == null) return;
+
+        long[] catalogue = BlocklistVideoCounts.total();
+        long channelVideos = catalogue[0], counted = catalogue[1];
+        int channelCount = (int) catalogue[2];
+        long wordVideos = BlocklistLog.savedTime()[2];
+        int wordCount = 0;
+        for (BlocklistStore.Word word : BlocklistStore.getWords()) if (word.enabled) wordCount++;
+
+        boolean counting = counted < channelCount && BlocklistVideoCounts.isRunning();
+        bar.setVisibility(counting ? View.VISIBLE : View.GONE);
+        bar.setMax(Math.max(1, channelCount));
+        bar.setProgress((int) counted);
+
+        // Channel videos use their real lengths; videos hidden by words count for a typical length.
+        long channelMinutes = catalogue[3] / 60;
+        long minutes = channelMinutes + wordVideos * 12;
+        String duration = durationText(minutes);
+
+        // Each comparison is a unit length in minutes and the text that shows how many of them it makes.
+        Object[][] comparisons = {
+                {682.0, "morphe_blocklist_saved_lotr"},      // The Lord of the Rings, extended editions
+                {1140.0, "morphe_blocklist_saved_tokyo"},    // a flight Paris - Tokyo and back
+                {3000.0, "morphe_blocklist_saved_zelda"},    // finishing a big Zelda game
+                {480.0, "morphe_blocklist_saved_sleep"},     // a full night of sleep
+        };
+        Object[] pick = comparisons[savedCardJoke % comparisons.length];
+        long times = Math.max(1, Math.round(minutes / (double) pick[0]));
+
+        StringBuilder out = new StringBuilder(str("morphe_blocklist_saved_title", channelCount,
+                String.format(Locale.getDefault(), "%,d", channelVideos)));
+        if (counting) out.append(' ').append(str("morphe_blocklist_saved_counting", counted, channelCount));
+        if (channelVideos > 0) out.append('\n').append(str("morphe_blocklist_saved_length", durationText(channelMinutes)));
+        out.append('\n').append(str("morphe_blocklist_saved_words", wordCount,
+                String.format(Locale.getDefault(), "%,d", wordVideos)));
+        if (channelVideos + wordVideos >= 10) {
+            out.append('\n').append(str("morphe_blocklist_saved_total", duration));
+            out.append('\n').append(str((String) pick[1], String.format(Locale.getDefault(), "%,d", times)));
+        }
+        text.setText(out);
+    }
     private void renderBlockedChannels() {
         List<BlocklistStore.Channel> channels = BlocklistStore.getChannels();
         if (channels.isEmpty()) {
@@ -554,9 +596,7 @@ public class BlocklistFragment extends PreferenceFragment {
             }
             return;
         }
-        list.addView(message(str("morphe_blocklist_blocked_hint")));
-        View saved = savedTimeCard();
-        if (saved != null) list.addView(saved);
+        list.addView(savedTimeCard());
 
         for (BlocklistStore.Channel channel : channels) {
             CheckBox box = new CheckBox(context);
@@ -867,14 +907,19 @@ public class BlocklistFragment extends PreferenceFragment {
             if (!BlocklistStore.isSafeAvatarUrl(url)) return null;
             try {
                 HttpURLConnection connection = Requester.openConnection(url);
-                connection.setInstanceFollowRedirects(false);
                 connection.setConnectTimeout(TIMEOUT_MILLISECONDS);
                 connection.setReadTimeout(TIMEOUT_MILLISECONDS);
                 if (connection.getResponseCode() != Requester.HTTP_STATUS_CODE_SUCCESS) return null;
-                if (connection.getContentLengthLong() > MAX_LOGO_BYTES) return null;
-
                 try (InputStream stream = connection.getInputStream()) {
-                    return BitmapFactory.decodeStream(stream);
+                    // Reads at most 1 MB: a logo is a few kilobytes.
+                    java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
+                    byte[] chunk = new byte[8192];
+                    int read;
+                    while ((read = stream.read(chunk)) != -1) {
+                        out.write(chunk, 0, read);
+                        if (out.size() > MAX_LOGO_BYTES) return null;
+                    }
+                    return BitmapFactory.decodeByteArray(out.toByteArray(), 0, out.size());
                 }
             } catch (Exception ex) {
                 Logger.printDebug(() -> "Could not load channel logo: " + url, ex);

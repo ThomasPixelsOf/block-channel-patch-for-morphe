@@ -330,7 +330,7 @@ public final class BlocklistStore {
         BlocklistLog.event("channel_blocked", "channel=" + BlocklistLog.shorten(channel.id)
                 + " total=" + channels.size());
         // Its number of videos joins the total of the Blocked tab.
-        BlocklistVideoCounts.refresh(null);
+        BlocklistVideoCounts.refresh();
         // Optional: the name also becomes a blocked word, for videos of other channels about it.
         if (Settings.BLOCKLIST_NAME_AS_WORD.get() && channel.name != null
                 && !channel.name.equals(channel.id)) {

@@ -175,10 +175,12 @@ public final class BlocklistSearchBlock {
         why.setGravity(Gravity.CENTER);
         page.addView(why);
 
-        long[] saved = BlocklistLog.savedTime();
+        // Same total as the card of the Blocked tab: every video of the blocked channels, plus the
+        // videos hidden by words.
+        long spared = BlocklistVideoCounts.total()[0] + BlocklistLog.savedTime()[2];
         TextView card = new TextView(activity);
         card.setText(str("morphe_blocklist_search_block_stats",
-                String.format(Locale.getDefault(), "%,d", saved[0]),
+                String.format(Locale.getDefault(), "%,d", spared),
                 BlocklistStore.getChannels().size(),
                 BlocklistStore.getWords().size())
                 + "\n\n" + str(JOKES[new Random().nextInt(JOKES.length)]));

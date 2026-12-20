@@ -107,8 +107,24 @@ public final class ChannelSearchClient {
      * @return the number of public videos of the channel, or -1 if it could not be read.
      */
     public static long uploadsCount(@NonNull String channelId) {
+        long[] stats = uploadsStats(channelId);
+        return stats == null ? -1 : stats[0];
+    }
+
+    /** Durations on the thumbnails of the uploads list, like 9:49 or 1:02:03. */
+    private static final java.util.regex.Pattern DURATION = java.util.regex.Pattern.compile(
+            "\"thumbnailBadgeViewModel\":\\{\"text\":\"(\\d{1,3}(?::\\d{2}){1,2})\"");
+
+    /**
+     * Blocking call, must not run on the main thread.
+     *
+     * @return {number of public videos, average length in seconds of the latest ones (0 if unknown)},
+     *         or null if it could not be read.
+     */
+    @Nullable
+    public static long[] uploadsStats(@NonNull String channelId) {
         Utils.verifyOffMainThread();
-        if (!channelId.startsWith("UC") || channelId.length() != 24) return -1;
+        if (!channelId.startsWith("UC") || channelId.length() != 24) return null;
         try {
             JSONObject client = new JSONObject()
                     .put("clientName", CLIENT_NAME)
@@ -121,15 +137,27 @@ public final class ChannelSearchClient {
 
             JSONObject response = ChannelSearchRoutes.fetch(
                     BROWSE, body.toString().getBytes(StandardCharsets.UTF_8));
-            if (response == null) return -1;
+            if (response == null) return null;
+            String raw = response.toString();
             // The number and the word can be separate runs of text: join them first.
-            String text = response.toString().replace("\"},{\"text\":\"", "");
+            String text = raw.replace("\"},{\"text\":\"", "");
             java.util.regex.Matcher matcher = VIDEO_COUNT.matcher(text);
-            if (!matcher.find()) return 0; // A channel without public videos has no count.
-            return Long.parseLong(matcher.group(1).replace(",", ""));
+            // A channel without public videos has no count.
+            long count = matcher.find() ? Long.parseLong(matcher.group(1).replace(",", "")) : 0;
+
+            // The first page lists the latest videos with their length: their average stands for the channel.
+            long seconds = 0, measured = 0;
+            java.util.regex.Matcher duration = DURATION.matcher(raw);
+            while (duration.find()) {
+                long value = 0;
+                for (String part : duration.group(1).split(":")) value = value * 60 + Long.parseLong(part);
+                seconds += value;
+                measured++;
+            }
+            return new long[]{count, measured == 0 ? 0 : seconds / measured};
         } catch (Exception ex) {
             Logger.printDebug(() -> "Uploads count failure", ex);
-            return -1;
+            return null;
         }
     }
 

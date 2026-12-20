@@ -82,6 +82,8 @@ public final class BlocklistLog {
         event("start", "app=" + version + " channels=" + BlocklistStore.getChannels().size()
                 + " words=" + BlocklistStore.getWords().size());
         BlocklistStore.writeSharedCopy();
+        // Counts the videos of channels not counted yet, quietly in the background.
+        BlocklistVideoCounts.refresh();
     }
 
     /**

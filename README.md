@@ -10,13 +10,13 @@ and word blocklist to the YouTube Android app.
 </div>
 
 <p align="center">
-  <img src="docs/images/video-menu.png" width="240" alt="Block channel entry in the video menu (mockup)">
+  <img src="docs/images/blocked-channels.png" width="240" alt="Blocked channels tab">
   &nbsp;
-  <img src="docs/images/blocked-channels.png" width="240" alt="Blocked channels screen (mockup)">
+  <img src="docs/images/blocked-words.png" width="240" alt="Blocked words tab">
   &nbsp;
-  <img src="docs/images/blocked-search.png" width="240" alt="Search for a blocked word (mockup)">
+  <img src="docs/images/blocked-search.png" width="240" alt="Search for a blocked word">
 </p>
-<p align="center"><sub>Mockups with made-up channels.</sub></p>
+<p align="center"><sub>Real screenshots; channel names, logos and words replaced with made-up examples.</sub></p>
 
 ## Features
 
@@ -31,7 +31,9 @@ and word blocklist to the YouTube Android app.
 - **Blocked searches**: searching for a blocked word or channel shows a friendly "No results found" page
   instead of an endless loading screen.
 - **Time saved**: a (slightly cheeky) card adds up every video of the channels you blocked, growing
-  with each new block, plus the videos hidden by your words.
+  with each new block, plus the videos hidden by your words, and estimates how long they last back to
+  back from the real lengths of each channel's latest videos. Counts are read once per channel, in the
+  background at low priority, with a progress bar.
 - **Your data stays on your device**: export and import your list as a file; no account, no server.
 - **Watchdog**: warns you if YouTube changes something and the filter stops seeing videos.
 - **Language**: follows the language of YouTube / Morphe (English and French included; other
@@ -72,7 +74,8 @@ The settings are under **YouTube settings → Blocklist**.
 ## Privacy and security
 
 - Everything is stored on your device. The patch sends nothing anywhere; the only network requests
-  are YouTube's own channel search and channel logos from Google's image servers.
+  are YouTube's own channel search, the public uploads list of each blocked channel (read once, to count
+  its videos) and channel logos from Google's image servers.
 - Imported files are treated as untrusted: channel ids must have the official format, text is
   length-limited and cleaned, logo addresses are restricted to Google's image servers over https,
   and file size and entry counts are capped.
