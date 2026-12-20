@@ -36,8 +36,10 @@ and word blocklist to the YouTube Android app.
   background at low priority, with a progress bar.
 - **Your data stays on your device**: export and import your list as a file; no account, no server.
 - **Watchdog**: warns you if YouTube changes something and the filter stops seeing videos.
-- **Language**: follows the language of YouTube / Morphe (English and French included; other
-  languages fall back to English).
+- **Language**: follows the language of YouTube / Morphe. 20 languages: English, French, Spanish,
+  German, Italian, Portuguese (Brazil), Russian, Ukrainian, Polish, Dutch, Turkish, Arabic, Hindi,
+  Indonesian, Japanese, Korean, Chinese (Simplified and Traditional), Vietnamese and Thai. Others fall
+  back to English; corrections are welcome.
 
 ## Installation
 

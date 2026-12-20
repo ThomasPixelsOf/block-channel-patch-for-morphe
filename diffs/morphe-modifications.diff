@@ -241,6 +241,249 @@ index cc57c42..958b5a3 100644
          // Show the extension messages in the YouTube snackbar instead of a toast,
          // by running the command a server response shows a snackbar with.
          YouTubeActivityOnCreateFingerprint.method.addInstruction(
+diff --git a/patches/src/main/resources/addresources/values-ar-rSA/youtube/strings.xml b/patches/src/main/resources/addresources/values-ar-rSA/youtube/strings.xml
+index 7937065..ae05ce1 100644
+--- a/patches/src/main/resources/addresources/values-ar-rSA/youtube/strings.xml
++++ b/patches/src/main/resources/addresources/values-ar-rSA/youtube/strings.xml
+@@ -2724,4 +2724,76 @@ Mistral Nemo هو الخيار الأرخص، بينما توفر Gemma 4 أعل
+   <string name="morphe_youtube_builtin_search_history_title">سجلّ البحث</string>
+   <string name="morphe_youtube_builtin_search_history_path">الإعدادات &gt; السجلّ &amp; الخصوصية &gt; إيقاف / حذف سجلّ البحث</string>
+   <string name="morphe_youtube_builtin_search_history_does">يقوم بإيقاف أو مسح سجل البحث الخاص بك.</string>
++
++    <!-- Blocklist (youtube-block-channel-patch-for-morphe) -->
++    <string name="morphe_blocklist_saved_title">🛡️ قنواتك المحظورة الـ %1$d تضم %2$s فيديو لن تراها أبدًا.</string>
++    <string name="morphe_blocklist_saved_counting">(جارٍ العدّ: %1$d/%2$d)</string>
++    <string name="morphe_blocklist_saved_length">⏱️ لو شُغّلت فيديوهات هذه القنوات متتالية لاستغرقت نحو %1$s (حسب مدتها الحقيقية).</string>
++    <string name="morphe_blocklist_saved_words">🔤 كلماتك المحظورة الـ %1$d أخفت %2$s فيديو إضافيًا.</string>
++    <string name="morphe_blocklist_saved_total">⏳ لو شاهدتها كلها: نحو %1$s من عمرك.</string>
++    <string name="morphe_blocklist_saved_hours">%1$d ساعة</string>
++    <string name="morphe_blocklist_saved_years">%1$s سنة</string>
++    <string name="morphe_blocklist_saved_days">%1$d يوم</string>
++    <string name="morphe_blocklist_saved_lotr">تكفي لمشاهدة النسخة الممتدة من سيد الخواتم %1$s مرة.</string>
++    <string name="morphe_blocklist_saved_tokyo">أي %1$s رحلة ذهاب وعودة باريس–طوكيو وأنت تحدّق في السقف.</string>
++    <string name="morphe_blocklist_saved_zelda">تكفي لإنهاء Zelda %1$s مرة… لحظة، هذه محظورة أيضًا.</string>
++    <string name="morphe_blocklist_saved_sleep">أو %1$s ليلة نوم كاملة. سريرك يشكرك.</string>
++    <string name="morphe_blocklist_name_as_word">حظر اسم القناة أيضًا ككلمة عند حظر قناة</string>
++    <string name="morphe_blocklist_log_detailed">سجل مفصّل (سطر لكل فيديو مخفي)</string>
++    <string name="morphe_blocklist_alert_toast">⚠️ قائمة الحظر: لم يُخفَ أي شيء منذ تشغيل التطبيق. ربما غيّر YouTube شيئًا، راجع السجل.</string>
++    <string name="morphe_blocklist_search_empty_toast">🙈 لا نتائج ظاهرة: %1$s فيديو متتالية أخفتها قائمة الحظر. لا شيء يستحق المشاهدة هنا!</string>
++    <string name="morphe_blocklist_search_block_title">لم يتم العثور على نتائج</string>
++    <string name="morphe_blocklist_search_block_reason">طبيعي: \"%1$s\" موجودة في قائمة الحظر.</string>
++    <string name="morphe_blocklist_search_block_stats">قائمتك تحظر %2$d قناة و%3$d كلمة، ووفّرت عليك حتى الآن %1$s فيديو.</string>
++    <string name="morphe_blocklist_search_block_joke_1">هل كنت تريد حرق الأحداث فعلًا؟ أنقذناك من نفسك. 😌</string>
++    <string name="morphe_blocklist_search_block_joke_2">لا شيء هنا. تابع طريقك. 👮</string>
++    <string name="morphe_blocklist_search_block_joke_3">أنت في الماضي قلت لا. استمع إليه. 🫡</string>
++    <string name="morphe_blocklist_search_block_joke_4">يمكنك أن تشرب كوب ماء بدلًا من ذلك. 💧</string>
++    <string name="morphe_blocklist_root_title">قائمة الحظر</string>
++    <string name="morphe_blocklist_screen_title">قائمة الحظر</string>
++    <string name="morphe_blocklist_enabled_title">تفعيل قائمة الحظر</string>
++    <string name="morphe_blocklist_tab_search">بحث</string>
++    <string name="morphe_blocklist_tab_blocked">المحظورة</string>
++    <string name="morphe_blocklist_tab_words">الكلمات</string>
++    <string name="morphe_blocklist_search_hint">ابحث عن قناة</string>
++    <string name="morphe_blocklist_search_start">اكتب اسم قناة للعثور عليها</string>
++    <string name="morphe_blocklist_search_loading">جارٍ البحث…</string>
++    <string name="morphe_blocklist_search_none">لم يتم العثور على أي قناة</string>
++    <string name="morphe_blocklist_search_error">تعذّر البحث. تحقق من اتصالك.</string>
++    <string name="morphe_blocklist_block_button">حظر (%1$d)</string>
++    <string name="morphe_blocklist_already_blocked">محظورة بالفعل</string>
++    <string name="morphe_blocklist_blocked_empty">"لا توجد قنوات محظورة بعد
++    استخدم علامة التبويب بحث أو زر حظر القناة في قائمة الفيديو"</string>
++    <string name="morphe_blocklist_words_hint">كلمة لإخفائها من العناوين</string>
++    <string name="morphe_blocklist_words_add">إضافة</string>
++    <string name="morphe_blocklist_words_empty">لا توجد كلمات محظورة بعد</string>
++    <string name="morphe_blocklist_word_invalid">يجب أن تتكون الكلمة من 3 أحرف على الأقل وألا تكون في القائمة مسبقًا</string>
++    <string name="morphe_blocklist_remove">إزالة</string>
++    <string name="morphe_blocklist_channels_blocked_toast">تم حظر %1$d قناة</string>
++    <string name="morphe_blocklist_flyout_block">حظر القناة</string>
++    <string name="morphe_blocklist_related_title">قنوات أخرى لـ %1$s</string>
++    <string name="morphe_blocklist_related_hint">قد يملك الشخص نفسه قنوات أخرى. حدّد ما تريد حظره أيضًا.</string>
++    <string name="morphe_blocklist_related_block">حظر المحدد</string>
++    <string name="morphe_blocklist_related_no">لا، شكرًا</string>
++    <string name="morphe_blocklist_collab_block_one">حظر هذه القناة</string>
++    <string name="morphe_blocklist_collab_block_all">حظر القنوات الـ %1$d كلها</string>
++    <string name="morphe_blocklist_collab_failed">تعذّر العثور على هذه القناة، حاول مجددًا</string>
++    <string name="morphe_blocklist_flyout_unblock">إلغاء حظر القناة</string>
++    <string name="morphe_blocklist_flyout_blocked_toast">تم حظر %1$s</string>
++    <string name="morphe_blocklist_flyout_unblocked_toast">تم إلغاء حظر %1$s</string>
++    <string name="morphe_blocklist_channel_blocked_toast">تم حظر القناة</string>
++    <string name="morphe_blocklist_tab_log">السجل</string>
++    <string name="morphe_blocklist_log_intro">"ما فعلته قائمة الحظر، محفوظ على هذا الجهاز فقط. لا يحتوي على عناوين فيديوهات ولا أسماء قنوات. صدّره إذا فات شيء أو توقف عن العمل بعد تحديث."</string>
++    <string name="morphe_blocklist_log_export_button">تصدير السجل</string>
++    <string name="morphe_blocklist_log_clear_button">مسح السجل</string>
++    <string name="morphe_blocklist_log_exported_toast">تم تصدير السجل</string>
++    <string name="morphe_blocklist_log_cleared_toast">تم مسح السجل</string>
++    <string name="morphe_blocklist_export_button">تصدير القائمة</string>
++    <string name="morphe_blocklist_import_button">استيراد قائمة</string>
++    <string name="morphe_blocklist_restore_button">استعادة النسخة الاحتياطية</string>
++    <string name="morphe_blocklist_export_done_toast">تم تصدير القائمة</string>
++    <string name="morphe_blocklist_import_done_toast">تمت إضافة %1$d قناة و%2$d كلمة</string>
++    <string name="morphe_blocklist_import_invalid_toast">هذا الملف ليس قائمة حظر</string>
++    <string name="morphe_blocklist_export_failed_toast">تعذّرت قراءة الملف أو كتابته</string>
++    <string name="morphe_blocklist_restore_done_toast">تمت استعادة %1$d قناة</string>
+ </resources>
+diff --git a/patches/src/main/resources/addresources/values-de-rDE/youtube/strings.xml b/patches/src/main/resources/addresources/values-de-rDE/youtube/strings.xml
+index 9e6ecbd..725bfa9 100644
+--- a/patches/src/main/resources/addresources/values-de-rDE/youtube/strings.xml
++++ b/patches/src/main/resources/addresources/values-de-rDE/youtube/strings.xml
+@@ -2720,4 +2720,76 @@ Tippe hier, um OpenRouter.ai zu öffnen"</string>
+   <string name="morphe_youtube_builtin_search_history_title">Suchverlauf</string>
+   <string name="morphe_youtube_builtin_search_history_path">Einstellungen &gt; Verlauf &amp; Datenschutz &gt; Suchverlauf pausieren / löschen</string>
+   <string name="morphe_youtube_builtin_search_history_does">Pausiert oder löscht Ihren Suchverlauf.</string>
++
++    <!-- Blocklist (youtube-block-channel-patch-for-morphe) -->
++    <string name="morphe_blocklist_saved_title">🛡️ Deine %1$d blockierten Kanäle kommen auf %2$s Videos, die du nie sehen wirst.</string>
++    <string name="morphe_blocklist_saved_counting">(wird gezählt: %1$d/%2$d)</string>
++    <string name="morphe_blocklist_saved_length">⏱️ Am Stück dauern die Videos dieser Kanäle etwa %1$s (nach ihrer echten Länge).</string>
++    <string name="morphe_blocklist_saved_words">🔤 Deine %1$d blockierten Wörter haben %2$s weitere ausgeblendet.</string>
++    <string name="morphe_blocklist_saved_total">⏳ Hättest du sie alle geschaut: etwa %1$s deines Lebens.</string>
++    <string name="morphe_blocklist_saved_hours">%1$d Stunden</string>
++    <string name="morphe_blocklist_saved_years">%1$s Jahre</string>
++    <string name="morphe_blocklist_saved_days">%1$d Tage</string>
++    <string name="morphe_blocklist_saved_lotr">Genug, um %1$s-mal Der Herr der Ringe in der Extended Edition zu schauen.</string>
++    <string name="morphe_blocklist_saved_tokyo">Das sind %1$s Hin- und Rückflüge Berlin–Tokio, nur an die Decke starrend.</string>
++    <string name="morphe_blocklist_saved_zelda">Genug, um Zelda %1$s-mal durchzuspielen… ach nee, das ist ja auch blockiert.</string>
++    <string name="morphe_blocklist_saved_sleep">Oder %1$s volle Nächte Schlaf. Dein Bett sagt danke.</string>
++    <string name="morphe_blocklist_name_as_word">Beim Blockieren eines Kanals auch den Kanalnamen als Wort blockieren</string>
++    <string name="morphe_blocklist_log_detailed">Ausführliches Protokoll (eine Zeile pro ausgeblendetem Video)</string>
++    <string name="morphe_blocklist_alert_toast">⚠️ Blockliste: Seit dem App-Start wurde nichts ausgeblendet. Vielleicht hat YouTube etwas geändert, schau ins Protokoll.</string>
++    <string name="morphe_blocklist_search_empty_toast">🙈 Keine sichtbaren Ergebnisse: %1$s Videos am Stück von deiner Blockliste ausgeblendet. Hier gibt\'s nichts zu sehen!</string>
++    <string name="morphe_blocklist_search_block_title">Keine Ergebnisse gefunden</string>
++    <string name="morphe_blocklist_search_block_reason">Kein Wunder: „%1$s“ steht auf deiner Blockliste.</string>
++    <string name="morphe_blocklist_search_block_stats">Deine Liste blockiert %2$d Kanäle und %3$d Wörter und hat dir schon %1$s Videos erspart.</string>
++    <string name="morphe_blocklist_search_block_joke_1">Wolltest du dich wirklich spoilern? Wir haben dich vor dir selbst gerettet. 😌</string>
++    <string name="morphe_blocklist_search_block_joke_2">Weitergehen, hier gibt\'s nichts zu sehen. 👮</string>
++    <string name="morphe_blocklist_search_block_joke_3">Dein früheres Ich hat Nein gesagt. Hör auf dein früheres Ich. 🫡</string>
++    <string name="morphe_blocklist_search_block_joke_4">Du könntest stattdessen ein Glas Wasser trinken. 💧</string>
++    <string name="morphe_blocklist_root_title">Blockliste</string>
++    <string name="morphe_blocklist_screen_title">Blockliste</string>
++    <string name="morphe_blocklist_enabled_title">Blockliste aktivieren</string>
++    <string name="morphe_blocklist_tab_search">Suchen</string>
++    <string name="morphe_blocklist_tab_blocked">Blockiert</string>
++    <string name="morphe_blocklist_tab_words">Wörter</string>
++    <string name="morphe_blocklist_search_hint">Kanal suchen</string>
++    <string name="morphe_blocklist_search_start">Gib den Namen eines Kanals ein, um ihn zu finden</string>
++    <string name="morphe_blocklist_search_loading">Suche läuft…</string>
++    <string name="morphe_blocklist_search_none">Kein Kanal gefunden</string>
++    <string name="morphe_blocklist_search_error">Suche fehlgeschlagen. Prüf deine Verbindung.</string>
++    <string name="morphe_blocklist_block_button">Blockieren (%1$d)</string>
++    <string name="morphe_blocklist_already_blocked">Bereits blockiert</string>
++    <string name="morphe_blocklist_blocked_empty">"Noch keine blockierten Kanäle
++    Nutze den Tab Suchen oder die Schaltfläche Kanal blockieren im Menü eines Videos"</string>
++    <string name="morphe_blocklist_words_hint">Ein Wort, das in Titeln ausgeblendet wird</string>
++    <string name="morphe_blocklist_words_add">Hinzufügen</string>
++    <string name="morphe_blocklist_words_empty">Noch keine blockierten Wörter</string>
++    <string name="morphe_blocklist_word_invalid">Ein Wort braucht mindestens 3 Zeichen und darf nicht schon in der Liste stehen</string>
++    <string name="morphe_blocklist_remove">Entfernen</string>
++    <string name="morphe_blocklist_channels_blocked_toast">%1$d Kanal/Kanäle blockiert</string>
++    <string name="morphe_blocklist_flyout_block">Kanal blockieren</string>
++    <string name="morphe_blocklist_related_title">Weitere Kanäle von %1$s</string>
++    <string name="morphe_blocklist_related_hint">Dieselbe Person hat vielleicht noch andere Kanäle. Hak die an, die du auch blockieren willst.</string>
++    <string name="morphe_blocklist_related_block">Auswahl blockieren</string>
++    <string name="morphe_blocklist_related_no">Nein danke</string>
++    <string name="morphe_blocklist_collab_block_one">Diesen Kanal blockieren</string>
++    <string name="morphe_blocklist_collab_block_all">Alle %1$d Kanäle blockieren</string>
++    <string name="morphe_blocklist_collab_failed">Kanal nicht gefunden, versuch es noch mal</string>
++    <string name="morphe_blocklist_flyout_unblock">Kanal nicht mehr blockieren</string>
++    <string name="morphe_blocklist_flyout_blocked_toast">%1$s blockiert</string>
++    <string name="morphe_blocklist_flyout_unblocked_toast">%1$s nicht mehr blockiert</string>
++    <string name="morphe_blocklist_channel_blocked_toast">Kanal blockiert</string>
++    <string name="morphe_blocklist_tab_log">Protokoll</string>
++    <string name="morphe_blocklist_log_intro">"Was die Blockliste getan hat, nur auf diesem Gerät gespeichert. Es enthält keine Videotitel und keine Kanalnamen. Exportiere es, wenn etwas durchrutscht oder nach einem Update nicht mehr funktioniert."</string>
++    <string name="morphe_blocklist_log_export_button">Protokoll exportieren</string>
++    <string name="morphe_blocklist_log_clear_button">Protokoll löschen</string>
++    <string name="morphe_blocklist_log_exported_toast">Protokoll exportiert</string>
++    <string name="morphe_blocklist_log_cleared_toast">Protokoll gelöscht</string>
++    <string name="morphe_blocklist_export_button">Liste exportieren</string>
++    <string name="morphe_blocklist_import_button">Liste importieren</string>
++    <string name="morphe_blocklist_restore_button">Sicherung wiederherstellen</string>
++    <string name="morphe_blocklist_export_done_toast">Liste exportiert</string>
++    <string name="morphe_blocklist_import_done_toast">%1$d Kanal/Kanäle und %2$d Wort/Wörter hinzugefügt</string>
++    <string name="morphe_blocklist_import_invalid_toast">Diese Datei ist keine Blockliste</string>
++    <string name="morphe_blocklist_export_failed_toast">Die Datei konnte nicht gelesen oder geschrieben werden</string>
++    <string name="morphe_blocklist_restore_done_toast">%1$d Kanal/Kanäle wiederhergestellt</string>
+ </resources>
+diff --git a/patches/src/main/resources/addresources/values-es-rES/youtube/strings.xml b/patches/src/main/resources/addresources/values-es-rES/youtube/strings.xml
+index 47c609e..03a2833 100644
+--- a/patches/src/main/resources/addresources/values-es-rES/youtube/strings.xml
++++ b/patches/src/main/resources/addresources/values-es-rES/youtube/strings.xml
+@@ -2720,4 +2720,76 @@ Pulsa aquí para abrir OpenRouter.ai"</string>
+   <string name="morphe_youtube_builtin_search_history_title">Historial de búsqueda</string>
+   <string name="morphe_youtube_builtin_search_history_path">Configuración &gt; Historial &amp; privacidad &gt; Pausar / Borrar el historial de búsqueda</string>
+   <string name="morphe_youtube_builtin_search_history_does">Pausa o borra el historial de búsqueda.</string>
++
++    <!-- Blocklist (youtube-block-channel-patch-for-morphe) -->
++    <string name="morphe_blocklist_saved_title">🛡️ Tus %1$d canales bloqueados suman %2$s vídeos que ya nunca verás.</string>
++    <string name="morphe_blocklist_saved_counting">(contando: %1$d/%2$d)</string>
++    <string name="morphe_blocklist_saved_length">⏱️ Uno tras otro, los vídeos de estos canales duran unas %1$s (según su duración real).</string>
++    <string name="morphe_blocklist_saved_words">🔤 Tus %1$d palabras bloqueadas ocultaron %2$s más.</string>
++    <string name="morphe_blocklist_saved_total">⏳ Si los hubieras visto todos: unas %1$s de tu vida.</string>
++    <string name="morphe_blocklist_saved_hours">%1$d horas</string>
++    <string name="morphe_blocklist_saved_years">%1$s años</string>
++    <string name="morphe_blocklist_saved_days">%1$d días</string>
++    <string name="morphe_blocklist_saved_lotr">Da para ver El Señor de los Anillos en versión extendida %1$s veces.</string>
++    <string name="morphe_blocklist_saved_tokyo">O sea, %1$s viajes de ida y vuelta Madrid–Tokio mirando al techo.</string>
++    <string name="morphe_blocklist_saved_zelda">Da para terminarte Zelda %1$s veces… ah, no, que eso también está bloqueado.</string>
++    <string name="morphe_blocklist_saved_sleep">O %1$s noches enteras de sueño. Tu cama te lo agradece.</string>
++    <string name="morphe_blocklist_name_as_word">Bloquear también el nombre del canal como palabra al bloquear un canal</string>
++    <string name="morphe_blocklist_log_detailed">Registro detallado (una línea por vídeo oculto)</string>
++    <string name="morphe_blocklist_alert_toast">⚠️ Lista de bloqueo: no se ha ocultado nada desde que se abrió la app. Puede que YouTube haya cambiado algo, mira el Registro.</string>
++    <string name="morphe_blocklist_search_empty_toast">🙈 Sin resultados visibles: %1$s vídeos seguidos ocultados por tu lista de bloqueo. ¡Aquí no hay nada que ver!</string>
++    <string name="morphe_blocklist_search_block_title">No se han encontrado resultados</string>
++    <string name="morphe_blocklist_search_block_reason">Normal: \"%1$s\" está en tu lista de bloqueo.</string>
++    <string name="morphe_blocklist_search_block_stats">Tu lista bloquea %2$d canales y %3$d palabras, y ya te ha ahorrado %1$s vídeos.</string>
++    <string name="morphe_blocklist_search_block_joke_1">¿De verdad querías spoilers? Te hemos salvado de ti mismo. 😌</string>
++    <string name="morphe_blocklist_search_block_joke_2">Circulen, aquí no hay nada que ver. 👮</string>
++    <string name="morphe_blocklist_search_block_joke_3">Tu yo del pasado dijo que no. Hazle caso. 🫡</string>
++    <string name="morphe_blocklist_search_block_joke_4">Podrías beberte un vaso de agua en su lugar. 💧</string>
++    <string name="morphe_blocklist_root_title">Lista de bloqueo</string>
++    <string name="morphe_blocklist_screen_title">Lista de bloqueo</string>
++    <string name="morphe_blocklist_enabled_title">Activar lista de bloqueo</string>
++    <string name="morphe_blocklist_tab_search">Buscar</string>
++    <string name="morphe_blocklist_tab_blocked">Bloqueados</string>
++    <string name="morphe_blocklist_tab_words">Palabras</string>
++    <string name="morphe_blocklist_search_hint">Buscar un canal</string>
++    <string name="morphe_blocklist_search_start">Escribe el nombre de un canal para encontrarlo</string>
++    <string name="morphe_blocklist_search_loading">Buscando…</string>
++    <string name="morphe_blocklist_search_none">No se ha encontrado ningún canal</string>
++    <string name="morphe_blocklist_search_error">Error en la búsqueda. Comprueba tu conexión.</string>
++    <string name="morphe_blocklist_block_button">Bloquear (%1$d)</string>
++    <string name="morphe_blocklist_already_blocked">Ya bloqueado</string>
++    <string name="morphe_blocklist_blocked_empty">"Aún no hay canales bloqueados
++    Usa la pestaña Buscar o el botón Bloquear canal del menú de un vídeo"</string>
++    <string name="morphe_blocklist_words_hint">Una palabra para ocultar en los títulos</string>
++    <string name="morphe_blocklist_words_add">Añadir</string>
++    <string name="morphe_blocklist_words_empty">Aún no hay palabras bloqueadas</string>
++    <string name="morphe_blocklist_word_invalid">Una palabra necesita al menos 3 caracteres y no puede estar ya en la lista</string>
++    <string name="morphe_blocklist_remove">Quitar</string>
++    <string name="morphe_blocklist_channels_blocked_toast">%1$d canal(es) bloqueado(s)</string>
++    <string name="morphe_blocklist_flyout_block">Bloquear canal</string>
++    <string name="morphe_blocklist_related_title">Otros canales de %1$s</string>
++    <string name="morphe_blocklist_related_hint">Puede que la misma persona tenga otros canales. Marca los que quieras bloquear también.</string>
++    <string name="morphe_blocklist_related_block">Bloquear selección</string>
++    <string name="morphe_blocklist_related_no">No, gracias</string>
++    <string name="morphe_blocklist_collab_block_one">Bloquear este canal</string>
++    <string name="morphe_blocklist_collab_block_all">Bloquear los %1$d canales</string>
++    <string name="morphe_blocklist_collab_failed">No se ha encontrado este canal, inténtalo de nuevo</string>
++    <string name="morphe_blocklist_flyout_unblock">Desbloquear canal</string>
++    <string name="morphe_blocklist_flyout_blocked_toast">%1$s bloqueado</string>
++    <string name="morphe_blocklist_flyout_unblocked_toast">%1$s desbloqueado</string>
++    <string name="morphe_blocklist_channel_blocked_toast">Canal bloqueado</string>
++    <string name="morphe_blocklist_tab_log">Registro</string>
++    <string name="morphe_blocklist_log_intro">"Lo que ha hecho la lista de bloqueo, guardado solo en este dispositivo. No contiene títulos de vídeos ni nombres de canales. Expórtalo si algo se cuela o deja de funcionar tras una actualización."</string>
++    <string name="morphe_blocklist_log_export_button">Exportar el registro</string>
++    <string name="morphe_blocklist_log_clear_button">Borrar el registro</string>
++    <string name="morphe_blocklist_log_exported_toast">Registro exportado</string>
++    <string name="morphe_blocklist_log_cleared_toast">Registro borrado</string>
++    <string name="morphe_blocklist_export_button">Exportar la lista</string>
++    <string name="morphe_blocklist_import_button">Importar una lista</string>
++    <string name="morphe_blocklist_restore_button">Restaurar la copia de seguridad</string>
++    <string name="morphe_blocklist_export_done_toast">Lista exportada</string>
++    <string name="morphe_blocklist_import_done_toast">%1$d canal(es) y %2$d palabra(s) añadidos</string>
++    <string name="morphe_blocklist_import_invalid_toast">Este archivo no es una lista de bloqueo</string>
++    <string name="morphe_blocklist_export_failed_toast">No se ha podido leer ni escribir el archivo</string>
++    <string name="morphe_blocklist_restore_done_toast">%1$d canal(es) restaurado(s)</string>
+ </resources>
 diff --git a/patches/src/main/resources/addresources/values-fr-rFR/youtube/strings.xml b/patches/src/main/resources/addresources/values-fr-rFR/youtube/strings.xml
 index c826f3f..c7e566e 100644
 --- a/patches/src/main/resources/addresources/values-fr-rFR/youtube/strings.xml
@@ -322,6 +565,1221 @@ index c826f3f..c7e566e 100644
 +    <string name="morphe_blocklist_import_invalid_toast">Ce fichier n\'est pas une liste de blocage</string>
 +    <string name="morphe_blocklist_export_failed_toast">Le fichier n\'a pas pu être lu ou écrit</string>
 +    <string name="morphe_blocklist_restore_done_toast">%1$d chaîne(s) restaurée(s)</string>
+ </resources>
+diff --git a/patches/src/main/resources/addresources/values-hi-rIN/youtube/strings.xml b/patches/src/main/resources/addresources/values-hi-rIN/youtube/strings.xml
+index 81313c6..37d752a 100644
+--- a/patches/src/main/resources/addresources/values-hi-rIN/youtube/strings.xml
++++ b/patches/src/main/resources/addresources/values-hi-rIN/youtube/strings.xml
+@@ -2720,4 +2720,76 @@ OpenRouter.ai खोलने के लिए यहां टैप करे
+   <string name="morphe_youtube_builtin_search_history_title">सर्च हिस्ट्री</string>
+   <string name="morphe_youtube_builtin_search_history_path">सेटिंग्स &gt; इतिहास और गोपनीयता &gt; सर्च हिस्ट्री को रोकें / साफ़ करें</string>
+   <string name="morphe_youtube_builtin_search_history_does">आपके खोज इतिहास को रोकता है या उसे मिटाता है।</string>
++
++    <!-- Blocklist (youtube-block-channel-patch-for-morphe) -->
++    <string name="morphe_blocklist_saved_title">🛡️ आपके %1$d ब्लॉक किए गए चैनलों में कुल %2$s वीडियो हैं, जो आप कभी नहीं देखेंगे।</string>
++    <string name="morphe_blocklist_saved_counting">(गिनती जारी: %1$d/%2$d)</string>
++    <string name="morphe_blocklist_saved_length">⏱️ लगातार चलाएं तो इन चैनलों के वीडियो लगभग %1$s चलेंगे (असली लंबाई के हिसाब से)।</string>
++    <string name="morphe_blocklist_saved_words">🔤 आपके %1$d ब्लॉक किए गए शब्दों ने %2$s और छिपाए।</string>
++    <string name="morphe_blocklist_saved_total">⏳ अगर आप सब देख लेते: आपकी ज़िंदगी के लगभग %1$s।</string>
++    <string name="morphe_blocklist_saved_hours">%1$d घंटे</string>
++    <string name="morphe_blocklist_saved_years">%1$s साल</string>
++    <string name="morphe_blocklist_saved_days">%1$d दिन</string>
++    <string name="morphe_blocklist_saved_lotr">इतने में Lord of the Rings का एक्सटेंडेड वर्ज़न %1$s बार देख लें।</string>
++    <string name="morphe_blocklist_saved_tokyo">यानी छत को घूरते हुए %1$s बार पेरिस–टोक्यो आना-जाना।</string>
++    <string name="morphe_blocklist_saved_zelda">इतने में Zelda %1$s बार पूरा कर लें… अरे रुको, वो भी ब्लॉक है।</string>
++    <string name="morphe_blocklist_saved_sleep">या %1$s रातों की पूरी नींद। आपका बिस्तर शुक्रिया कहता है।</string>
++    <string name="morphe_blocklist_name_as_word">चैनल ब्लॉक करते समय चैनल का नाम भी शब्द के रूप में ब्लॉक करें</string>
++    <string name="morphe_blocklist_log_detailed">विस्तृत लॉग (हर छिपे वीडियो के लिए एक लाइन)</string>
++    <string name="morphe_blocklist_alert_toast">⚠️ ब्लॉकलिस्ट: ऐप शुरू होने के बाद से कुछ भी नहीं छिपाया गया। शायद YouTube ने कुछ बदला है, लॉग देखें।</string>
++    <string name="morphe_blocklist_search_empty_toast">🙈 कोई नतीजा नहीं दिख रहा: आपकी ब्लॉकलिस्ट ने लगातार %1$s वीडियो छिपा दिए। यहाँ देखने को कुछ नहीं!</string>
++    <string name="morphe_blocklist_search_block_title">कोई नतीजा नहीं मिला</string>
++    <string name="morphe_blocklist_search_block_reason">होना ही था: \"%1$s\" आपकी ब्लॉकलिस्ट में है।</string>
++    <string name="morphe_blocklist_search_block_stats">आपकी लिस्ट %2$d चैनल और %3$d शब्द ब्लॉक करती है, और अब तक %1$s वीडियो से बचा चुकी है।</string>
++    <string name="morphe_blocklist_search_block_joke_1">सच में स्पॉइलर चाहिए थे? हमने आपको आपसे ही बचा लिया। 😌</string>
++    <string name="morphe_blocklist_search_block_joke_2">यहाँ कुछ नहीं है। आगे बढ़िए। 👮</string>
++    <string name="morphe_blocklist_search_block_joke_3">पुराने आप ने मना किया था। उनकी बात मानिए। 🫡</string>
++    <string name="morphe_blocklist_search_block_joke_4">इसकी जगह एक गिलास पानी पी लीजिए। 💧</string>
++    <string name="morphe_blocklist_root_title">ब्लॉकलिस्ट</string>
++    <string name="morphe_blocklist_screen_title">ब्लॉकलिस्ट</string>
++    <string name="morphe_blocklist_enabled_title">ब्लॉकलिस्ट चालू करें</string>
++    <string name="morphe_blocklist_tab_search">खोजें</string>
++    <string name="morphe_blocklist_tab_blocked">ब्लॉक किए गए</string>
++    <string name="morphe_blocklist_tab_words">शब्द</string>
++    <string name="morphe_blocklist_search_hint">कोई चैनल खोजें</string>
++    <string name="morphe_blocklist_search_start">चैनल ढूंढने के लिए उसका नाम लिखें</string>
++    <string name="morphe_blocklist_search_loading">खोज रहे हैं…</string>
++    <string name="morphe_blocklist_search_none">कोई चैनल नहीं मिला</string>
++    <string name="morphe_blocklist_search_error">खोज नहीं हो सकी। अपना कनेक्शन जांचें।</string>
++    <string name="morphe_blocklist_block_button">ब्लॉक करें (%1$d)</string>
++    <string name="morphe_blocklist_already_blocked">पहले से ब्लॉक है</string>
++    <string name="morphe_blocklist_blocked_empty">"अभी तक कोई चैनल ब्लॉक नहीं किया गया
++    खोजें टैब या किसी वीडियो के मेनू में चैनल ब्लॉक करें बटन का इस्तेमाल करें"</string>
++    <string name="morphe_blocklist_words_hint">टाइटल में छिपाने के लिए कोई शब्द</string>
++    <string name="morphe_blocklist_words_add">जोड़ें</string>
++    <string name="morphe_blocklist_words_empty">अभी तक कोई शब्द ब्लॉक नहीं किया गया</string>
++    <string name="morphe_blocklist_word_invalid">शब्द में कम से कम 3 अक्षर होने चाहिए और वह पहले से लिस्ट में नहीं होना चाहिए</string>
++    <string name="morphe_blocklist_remove">हटाएं</string>
++    <string name="morphe_blocklist_channels_blocked_toast">%1$d चैनल ब्लॉक किए गए</string>
++    <string name="morphe_blocklist_flyout_block">चैनल ब्लॉक करें</string>
++    <string name="morphe_blocklist_related_title">%1$s के दूसरे चैनल</string>
++    <string name="morphe_blocklist_related_hint">हो सकता है उसी व्यक्ति के और चैनल हों। जिन्हें ब्लॉक करना है, उन्हें चुनें।</string>
++    <string name="morphe_blocklist_related_block">चुने हुए ब्लॉक करें</string>
++    <string name="morphe_blocklist_related_no">नहीं, धन्यवाद</string>
++    <string name="morphe_blocklist_collab_block_one">यह चैनल ब्लॉक करें</string>
++    <string name="morphe_blocklist_collab_block_all">सभी %1$d चैनल ब्लॉक करें</string>
++    <string name="morphe_blocklist_collab_failed">यह चैनल नहीं मिला, फिर से कोशिश करें</string>
++    <string name="morphe_blocklist_flyout_unblock">चैनल अनब्लॉक करें</string>
++    <string name="morphe_blocklist_flyout_blocked_toast">%1$s ब्लॉक किया गया</string>
++    <string name="morphe_blocklist_flyout_unblocked_toast">%1$s अनब्लॉक किया गया</string>
++    <string name="morphe_blocklist_channel_blocked_toast">चैनल ब्लॉक किया गया</string>
++    <string name="morphe_blocklist_tab_log">लॉग</string>
++    <string name="morphe_blocklist_log_intro">"ब्लॉकलिस्ट ने क्या किया, सिर्फ़ इसी डिवाइस पर सेव है। इसमें न वीडियो टाइटल हैं, न चैनल के नाम। अगर कुछ छूट जाए या अपडेट के बाद काम करना बंद कर दे, तो इसे एक्सपोर्ट करें।"</string>
++    <string name="morphe_blocklist_log_export_button">लॉग एक्सपोर्ट करें</string>
++    <string name="morphe_blocklist_log_clear_button">लॉग मिटाएं</string>
++    <string name="morphe_blocklist_log_exported_toast">लॉग एक्सपोर्ट हो गया</string>
++    <string name="morphe_blocklist_log_cleared_toast">लॉग मिटा दिया गया</string>
++    <string name="morphe_blocklist_export_button">लिस्ट एक्सपोर्ट करें</string>
++    <string name="morphe_blocklist_import_button">लिस्ट इंपोर्ट करें</string>
++    <string name="morphe_blocklist_restore_button">बैकअप रीस्टोर करें</string>
++    <string name="morphe_blocklist_export_done_toast">लिस्ट एक्सपोर्ट हो गई</string>
++    <string name="morphe_blocklist_import_done_toast">%1$d चैनल और %2$d शब्द जोड़े गए</string>
++    <string name="morphe_blocklist_import_invalid_toast">यह फ़ाइल ब्लॉकलिस्ट नहीं है</string>
++    <string name="morphe_blocklist_export_failed_toast">फ़ाइल पढ़ी या लिखी नहीं जा सकी</string>
++    <string name="morphe_blocklist_restore_done_toast">%1$d चैनल रीस्टोर किए गए</string>
+ </resources>
+diff --git a/patches/src/main/resources/addresources/values-in-rID/youtube/strings.xml b/patches/src/main/resources/addresources/values-in-rID/youtube/strings.xml
+index b7defec..12871ac 100644
+--- a/patches/src/main/resources/addresources/values-in-rID/youtube/strings.xml
++++ b/patches/src/main/resources/addresources/values-in-rID/youtube/strings.xml
+@@ -2720,4 +2720,76 @@ Ketuk di sini untuk membuka OpenRouter.ai"</string>
+   <string name="morphe_youtube_builtin_search_history_title">Riwayat pencarian</string>
+   <string name="morphe_youtube_builtin_search_history_path">Setelan &gt; Riwayat &amp; privasi &gt; Jeda / Hapus riwayat penelusuran</string>
+   <string name="morphe_youtube_builtin_search_history_does">Menjeda atau menghapus riwayat penelusuran Anda.</string>
++
++    <!-- Blocklist (youtube-block-channel-patch-for-morphe) -->
++    <string name="morphe_blocklist_saved_title">🛡️ %1$d channel yang kamu blokir totalnya %2$s video yang nggak akan pernah kamu lihat.</string>
++    <string name="morphe_blocklist_saved_counting">(menghitung: %1$d/%2$d)</string>
++    <string name="morphe_blocklist_saved_length">⏱️ Kalau diputar berturut-turut, video dari channel ini berdurasi sekitar %1$s (dari durasi aslinya).</string>
++    <string name="morphe_blocklist_saved_words">🔤 %1$d kata yang kamu blokir menyembunyikan %2$s video lagi.</string>
++    <string name="morphe_blocklist_saved_total">⏳ Kalau kamu tonton semuanya: sekitar %1$s dari hidupmu.</string>
++    <string name="morphe_blocklist_saved_hours">%1$d jam</string>
++    <string name="morphe_blocklist_saved_years">%1$s tahun</string>
++    <string name="morphe_blocklist_saved_days">%1$d hari</string>
++    <string name="morphe_blocklist_saved_lotr">Cukup untuk nonton Lord of the Rings versi extended %1$s kali.</string>
++    <string name="morphe_blocklist_saved_tokyo">Itu sama dengan %1$s kali pulang-pergi Paris–Tokyo sambil bengong lihat langit-langit.</string>
++    <string name="morphe_blocklist_saved_zelda">Cukup untuk menamatkan Zelda %1$s kali… eh tunggu, itu juga diblokir.</string>
++    <string name="morphe_blocklist_saved_sleep">Atau %1$s malam tidur nyenyak. Kasurmu bilang makasih.</string>
++    <string name="morphe_blocklist_name_as_word">Blokir juga nama channel sebagai kata saat memblokir channel</string>
++    <string name="morphe_blocklist_log_detailed">Log mendetail (satu baris per video yang disembunyikan)</string>
++    <string name="morphe_blocklist_alert_toast">⚠️ Daftar blokir: belum ada yang disembunyikan sejak aplikasi dibuka. Mungkin YouTube mengubah sesuatu, cek Log.</string>
++    <string name="morphe_blocklist_search_empty_toast">🙈 Tidak ada hasil yang terlihat: %1$s video berturut-turut disembunyikan oleh daftar blokirmu. Nggak ada apa-apa di sini!</string>
++    <string name="morphe_blocklist_search_block_title">Tidak ada hasil yang ditemukan</string>
++    <string name="morphe_blocklist_search_block_reason">Wajar: \"%1$s\" ada di daftar blokirmu.</string>
++    <string name="morphe_blocklist_search_block_stats">Daftarmu memblokir %2$d channel dan %3$d kata, dan sudah menyelamatkanmu dari %1$s video.</string>
++    <string name="morphe_blocklist_search_block_joke_1">Beneran mau kena spoiler? Kami menyelamatkanmu dari dirimu sendiri. 😌</string>
++    <string name="morphe_blocklist_search_block_joke_2">Nggak ada apa-apa di sini. Bubar, bubar. 👮</string>
++    <string name="morphe_blocklist_search_block_joke_3">Kamu yang dulu bilang nggak. Dengarkan dia. 🫡</string>
++    <string name="morphe_blocklist_search_block_joke_4">Mending minum segelas air aja. 💧</string>
++    <string name="morphe_blocklist_root_title">Daftar blokir</string>
++    <string name="morphe_blocklist_screen_title">Daftar blokir</string>
++    <string name="morphe_blocklist_enabled_title">Aktifkan daftar blokir</string>
++    <string name="morphe_blocklist_tab_search">Telusuri</string>
++    <string name="morphe_blocklist_tab_blocked">Diblokir</string>
++    <string name="morphe_blocklist_tab_words">Kata</string>
++    <string name="morphe_blocklist_search_hint">Cari channel</string>
++    <string name="morphe_blocklist_search_start">Ketik nama channel untuk menemukannya</string>
++    <string name="morphe_blocklist_search_loading">Mencari…</string>
++    <string name="morphe_blocklist_search_none">Channel tidak ditemukan</string>
++    <string name="morphe_blocklist_search_error">Pencarian gagal. Periksa koneksimu.</string>
++    <string name="morphe_blocklist_block_button">Blokir (%1$d)</string>
++    <string name="morphe_blocklist_already_blocked">Sudah diblokir</string>
++    <string name="morphe_blocklist_blocked_empty">"Belum ada channel yang diblokir
++    Gunakan tab Telusuri atau tombol Blokir channel di menu video"</string>
++    <string name="morphe_blocklist_words_hint">Kata yang ingin disembunyikan dari judul</string>
++    <string name="morphe_blocklist_words_add">Tambah</string>
++    <string name="morphe_blocklist_words_empty">Belum ada kata yang diblokir</string>
++    <string name="morphe_blocklist_word_invalid">Kata minimal 3 karakter dan belum ada di daftar</string>
++    <string name="morphe_blocklist_remove">Hapus</string>
++    <string name="morphe_blocklist_channels_blocked_toast">%1$d channel diblokir</string>
++    <string name="morphe_blocklist_flyout_block">Blokir channel</string>
++    <string name="morphe_blocklist_related_title">Channel lain dari %1$s</string>
++    <string name="morphe_blocklist_related_hint">Orang yang sama mungkin punya channel lain. Centang yang ingin diblokir juga.</string>
++    <string name="morphe_blocklist_related_block">Blokir pilihan</string>
++    <string name="morphe_blocklist_related_no">Nggak, makasih</string>
++    <string name="morphe_blocklist_collab_block_one">Blokir channel ini</string>
++    <string name="morphe_blocklist_collab_block_all">Blokir semua %1$d channel</string>
++    <string name="morphe_blocklist_collab_failed">Channel ini tidak ditemukan, coba lagi</string>
++    <string name="morphe_blocklist_flyout_unblock">Buka blokir channel</string>
++    <string name="morphe_blocklist_flyout_blocked_toast">%1$s diblokir</string>
++    <string name="morphe_blocklist_flyout_unblocked_toast">Blokir %1$s dibuka</string>
++    <string name="morphe_blocklist_channel_blocked_toast">Channel diblokir</string>
++    <string name="morphe_blocklist_tab_log">Log</string>
++    <string name="morphe_blocklist_log_intro">"Apa yang dilakukan daftar blokir, disimpan hanya di perangkat ini. Tidak berisi judul video atau nama channel. Ekspor jika ada yang lolos atau berhenti berfungsi setelah update."</string>
++    <string name="morphe_blocklist_log_export_button">Ekspor log</string>
++    <string name="morphe_blocklist_log_clear_button">Hapus log</string>
++    <string name="morphe_blocklist_log_exported_toast">Log diekspor</string>
++    <string name="morphe_blocklist_log_cleared_toast">Log dihapus</string>
++    <string name="morphe_blocklist_export_button">Ekspor daftar</string>
++    <string name="morphe_blocklist_import_button">Impor daftar</string>
++    <string name="morphe_blocklist_restore_button">Pulihkan cadangan</string>
++    <string name="morphe_blocklist_export_done_toast">Daftar diekspor</string>
++    <string name="morphe_blocklist_import_done_toast">%1$d channel dan %2$d kata ditambahkan</string>
++    <string name="morphe_blocklist_import_invalid_toast">File ini bukan daftar blokir</string>
++    <string name="morphe_blocklist_export_failed_toast">File tidak dapat dibaca atau ditulis</string>
++    <string name="morphe_blocklist_restore_done_toast">%1$d channel dipulihkan</string>
+ </resources>
+diff --git a/patches/src/main/resources/addresources/values-it-rIT/youtube/strings.xml b/patches/src/main/resources/addresources/values-it-rIT/youtube/strings.xml
+index e4a1610..af15b97 100644
+--- a/patches/src/main/resources/addresources/values-it-rIT/youtube/strings.xml
++++ b/patches/src/main/resources/addresources/values-it-rIT/youtube/strings.xml
+@@ -2719,4 +2719,76 @@ Tocca qui per aprire OpenRouter.ai"</string>
+   <string name="morphe_youtube_builtin_search_history_title">Cronologia delle ricerche</string>
+   <string name="morphe_youtube_builtin_search_history_path">Impostazioni &gt; Cronologia &amp; privacy &gt; Metti in pausa / Cancella cronologia delle ricerche</string>
+   <string name="morphe_youtube_builtin_search_history_does">Mette in pausa o cancella la cronologia delle ricerche.</string>
++
++    <!-- Blocklist (youtube-block-channel-patch-for-morphe) -->
++    <string name="morphe_blocklist_saved_title">🛡️ I tuoi %1$d canali bloccati fanno %2$s video che non vedrai mai.</string>
++    <string name="morphe_blocklist_saved_counting">(conteggio: %1$d/%2$d)</string>
++    <string name="morphe_blocklist_saved_length">⏱️ Uno dopo l\'altro, i video di questi canali durano circa %1$s (in base alla durata reale).</string>
++    <string name="morphe_blocklist_saved_words">🔤 Le tue %1$d parole bloccate ne hanno nascosti altri %2$s.</string>
++    <string name="morphe_blocklist_saved_total">⏳ Se li avessi guardati tutti: circa %1$s della tua vita.</string>
++    <string name="morphe_blocklist_saved_hours">%1$d ore</string>
++    <string name="morphe_blocklist_saved_years">%1$s anni</string>
++    <string name="morphe_blocklist_saved_days">%1$d giorni</string>
++    <string name="morphe_blocklist_saved_lotr">Abbastanza per guardare Il Signore degli Anelli in versione estesa %1$s volte.</string>
++    <string name="morphe_blocklist_saved_tokyo">Cioè %1$s voli andata e ritorno Roma–Tokyo a fissare il soffitto.</string>
++    <string name="morphe_blocklist_saved_zelda">Abbastanza per finire Zelda %1$s volte… ah no, è bloccato anche quello.</string>
++    <string name="morphe_blocklist_saved_sleep">Oppure %1$s notti di sonno intere. Il tuo letto ringrazia.</string>
++    <string name="morphe_blocklist_name_as_word">Quando blocco un canale, blocca anche il suo nome come parola</string>
++    <string name="morphe_blocklist_log_detailed">Registro dettagliato (una riga per video nascosto)</string>
++    <string name="morphe_blocklist_alert_toast">⚠️ Lista di blocco: nulla è stato nascosto dall\'avvio dell\'app. Forse YouTube ha cambiato qualcosa, controlla il Registro.</string>
++    <string name="morphe_blocklist_search_empty_toast">🙈 Nessun risultato visibile: %1$s video di fila nascosti dalla tua lista di blocco. Niente da vedere qui!</string>
++    <string name="morphe_blocklist_search_block_title">Nessun risultato trovato</string>
++    <string name="morphe_blocklist_search_block_reason">Ovvio: \"%1$s\" è nella tua lista di blocco.</string>
++    <string name="morphe_blocklist_search_block_stats">La tua lista blocca %2$d canali e %3$d parole, e ti ha già risparmiato %1$s video.</string>
++    <string name="morphe_blocklist_search_block_joke_1">Volevi davvero degli spoiler? Ti abbiamo salvato da te stesso. 😌</string>
++    <string name="morphe_blocklist_search_block_joke_2">Circolare, non c\'è niente da vedere. 👮</string>
++    <string name="morphe_blocklist_search_block_joke_3">Il te del passato ha detto no. Dagli retta. 🫡</string>
++    <string name="morphe_blocklist_search_block_joke_4">Potresti bere un bicchiere d\'acqua, invece. 💧</string>
++    <string name="morphe_blocklist_root_title">Lista di blocco</string>
++    <string name="morphe_blocklist_screen_title">Lista di blocco</string>
++    <string name="morphe_blocklist_enabled_title">Attiva lista di blocco</string>
++    <string name="morphe_blocklist_tab_search">Cerca</string>
++    <string name="morphe_blocklist_tab_blocked">Bloccati</string>
++    <string name="morphe_blocklist_tab_words">Parole</string>
++    <string name="morphe_blocklist_search_hint">Cerca un canale</string>
++    <string name="morphe_blocklist_search_start">Digita il nome di un canale per trovarlo</string>
++    <string name="morphe_blocklist_search_loading">Ricerca in corso…</string>
++    <string name="morphe_blocklist_search_none">Nessun canale trovato</string>
++    <string name="morphe_blocklist_search_error">Ricerca non riuscita. Controlla la connessione.</string>
++    <string name="morphe_blocklist_block_button">Blocca (%1$d)</string>
++    <string name="morphe_blocklist_already_blocked">Già bloccato</string>
++    <string name="morphe_blocklist_blocked_empty">"Ancora nessun canale bloccato
++    Usa la scheda Cerca o il pulsante Blocca canale nel menu di un video"</string>
++    <string name="morphe_blocklist_words_hint">Una parola da nascondere nei titoli</string>
++    <string name="morphe_blocklist_words_add">Aggiungi</string>
++    <string name="morphe_blocklist_words_empty">Ancora nessuna parola bloccata</string>
++    <string name="morphe_blocklist_word_invalid">Una parola deve avere almeno 3 caratteri e non essere già nella lista</string>
++    <string name="morphe_blocklist_remove">Rimuovi</string>
++    <string name="morphe_blocklist_channels_blocked_toast">%1$d canale/i bloccato/i</string>
++    <string name="morphe_blocklist_flyout_block">Blocca canale</string>
++    <string name="morphe_blocklist_related_title">Altri canali di %1$s</string>
++    <string name="morphe_blocklist_related_hint">La stessa persona potrebbe avere altri canali. Seleziona quelli da bloccare.</string>
++    <string name="morphe_blocklist_related_block">Blocca selezionati</string>
++    <string name="morphe_blocklist_related_no">No, grazie</string>
++    <string name="morphe_blocklist_collab_block_one">Blocca questo canale</string>
++    <string name="morphe_blocklist_collab_block_all">Blocca tutti i %1$d canali</string>
++    <string name="morphe_blocklist_collab_failed">Canale non trovato, riprova</string>
++    <string name="morphe_blocklist_flyout_unblock">Sblocca canale</string>
++    <string name="morphe_blocklist_flyout_blocked_toast">%1$s bloccato</string>
++    <string name="morphe_blocklist_flyout_unblocked_toast">%1$s sbloccato</string>
++    <string name="morphe_blocklist_channel_blocked_toast">Canale bloccato</string>
++    <string name="morphe_blocklist_tab_log">Registro</string>
++    <string name="morphe_blocklist_log_intro">"Cosa ha fatto la lista di blocco, salvato solo su questo dispositivo. Non contiene titoli di video né nomi di canali. Esportalo se qualcosa sfugge o smette di funzionare dopo un aggiornamento."</string>
++    <string name="morphe_blocklist_log_export_button">Esporta il registro</string>
++    <string name="morphe_blocklist_log_clear_button">Cancella il registro</string>
++    <string name="morphe_blocklist_log_exported_toast">Registro esportato</string>
++    <string name="morphe_blocklist_log_cleared_toast">Registro cancellato</string>
++    <string name="morphe_blocklist_export_button">Esporta la lista</string>
++    <string name="morphe_blocklist_import_button">Importa una lista</string>
++    <string name="morphe_blocklist_restore_button">Ripristina il backup</string>
++    <string name="morphe_blocklist_export_done_toast">Lista esportata</string>
++    <string name="morphe_blocklist_import_done_toast">Aggiunti %1$d canale/i e %2$d parola/e</string>
++    <string name="morphe_blocklist_import_invalid_toast">Questo file non è una lista di blocco</string>
++    <string name="morphe_blocklist_export_failed_toast">Impossibile leggere o scrivere il file</string>
++    <string name="morphe_blocklist_restore_done_toast">%1$d canale/i ripristinato/i</string>
+ </resources>
+diff --git a/patches/src/main/resources/addresources/values-ja-rJP/youtube/strings.xml b/patches/src/main/resources/addresources/values-ja-rJP/youtube/strings.xml
+index 9556b03..ea53285 100644
+--- a/patches/src/main/resources/addresources/values-ja-rJP/youtube/strings.xml
++++ b/patches/src/main/resources/addresources/values-ja-rJP/youtube/strings.xml
+@@ -2721,4 +2721,76 @@ OpenRouter.aiを開くには、ここをタップしてください"</string>
+   <string name="morphe_youtube_builtin_search_history_title">検索履歴</string>
+   <string name="morphe_youtube_builtin_search_history_path">設定 &gt; 履歴とプライバシー &gt; 検索履歴の一時停止 / 消去</string>
+   <string name="morphe_youtube_builtin_search_history_does">検索履歴の一時停止または消去を行います。</string>
++
++    <!-- Blocklist (youtube-block-channel-patch-for-morphe) -->
++    <string name="morphe_blocklist_saved_title">🛡️ ブロック中の %1$d チャンネルには、もう二度と見ることのない動画が %2$s 本あります。</string>
++    <string name="morphe_blocklist_saved_counting">（集計中: %1$d/%2$d）</string>
++    <string name="morphe_blocklist_saved_length">⏱️ これらのチャンネルの動画を全部つなげると約 %1$s（実際の再生時間から計算）。</string>
++    <string name="morphe_blocklist_saved_words">🔤 ブロック中の %1$d 個のキーワードで、さらに %2$s 本を非表示にしました。</string>
++    <string name="morphe_blocklist_saved_total">⏳ 全部見ていたら、人生のうち約 %1$s が消えていました。</string>
++    <string name="morphe_blocklist_saved_hours">%1$d 時間</string>
++    <string name="morphe_blocklist_saved_years">%1$s 年</string>
++    <string name="morphe_blocklist_saved_days">%1$d 日</string>
++    <string name="morphe_blocklist_saved_lotr">『ロード・オブ・ザ・リング』エクステンデッド版を %1$s 回見られる時間です。</string>
++    <string name="morphe_blocklist_saved_tokyo">パリ–東京の往復 %1$s 回分、機内で天井を見つめ続ける時間です。</string>
++    <string name="morphe_blocklist_saved_zelda">ゼルダを %1$s 回クリアできる時間… あ、それもブロック済みでした。</string>
++    <string name="morphe_blocklist_saved_sleep">またはぐっすり眠れる夜 %1$s 晩分。ベッドも喜んでいます。</string>
++    <string name="morphe_blocklist_name_as_word">チャンネルをブロックするとき、チャンネル名もキーワードとしてブロックする</string>
++    <string name="morphe_blocklist_log_detailed">詳細ログ（非表示にした動画 1 本につき 1 行）</string>
++    <string name="morphe_blocklist_alert_toast">⚠️ ブロックリスト: アプリ起動後、何も非表示になっていません。YouTube の仕様が変わったかもしれません。ログを確認してください。</string>
++    <string name="morphe_blocklist_search_empty_toast">🙈 表示できる結果がありません: %1$s 本連続でブロックリストにより非表示。ここには何もありませんよ！</string>
++    <string name="morphe_blocklist_search_block_title">結果が見つかりません</string>
++    <string name="morphe_blocklist_search_block_reason">当然です: 「%1$s」はブロックリストに入っています。</string>
++    <string name="morphe_blocklist_search_block_stats">このリストは %2$d チャンネルと %3$d 個のキーワードをブロックし、これまでに %1$s 本の動画からあなたを守りました。</string>
++    <string name="morphe_blocklist_search_block_joke_1">本当にネタバレを見たかったんですか？自分から自分を守ってあげました。😌</string>
++    <string name="morphe_blocklist_search_block_joke_2">ここには何もありません。さあ、行った行った。👮</string>
++    <string name="morphe_blocklist_search_block_joke_3">過去のあなたが「ダメ」と言いました。過去の自分を信じましょう。🫡</string>
++    <string name="morphe_blocklist_search_block_joke_4">代わりに水でも一杯飲みませんか。💧</string>
++    <string name="morphe_blocklist_root_title">ブロックリスト</string>
++    <string name="morphe_blocklist_screen_title">ブロックリスト</string>
++    <string name="morphe_blocklist_enabled_title">ブロックリストを有効にする</string>
++    <string name="morphe_blocklist_tab_search">検索</string>
++    <string name="morphe_blocklist_tab_blocked">ブロック中</string>
++    <string name="morphe_blocklist_tab_words">キーワード</string>
++    <string name="morphe_blocklist_search_hint">チャンネルを検索</string>
++    <string name="morphe_blocklist_search_start">チャンネル名を入力して検索</string>
++    <string name="morphe_blocklist_search_loading">検索中…</string>
++    <string name="morphe_blocklist_search_none">チャンネルが見つかりません</string>
++    <string name="morphe_blocklist_search_error">検索できませんでした。接続を確認してください。</string>
++    <string name="morphe_blocklist_block_button">ブロック（%1$d）</string>
++    <string name="morphe_blocklist_already_blocked">ブロック済み</string>
++    <string name="morphe_blocklist_blocked_empty">"ブロック中のチャンネルはまだありません
++    「検索」タブか、動画のメニューにある「チャンネルをブロック」を使ってください"</string>
++    <string name="morphe_blocklist_words_hint">タイトルで非表示にするキーワード</string>
++    <string name="morphe_blocklist_words_add">追加</string>
++    <string name="morphe_blocklist_words_empty">ブロック中のキーワードはまだありません</string>
++    <string name="morphe_blocklist_word_invalid">キーワードは 3 文字以上で、リストにまだないものにしてください</string>
++    <string name="morphe_blocklist_remove">削除</string>
++    <string name="morphe_blocklist_channels_blocked_toast">%1$d チャンネルをブロックしました</string>
++    <string name="morphe_blocklist_flyout_block">チャンネルをブロック</string>
++    <string name="morphe_blocklist_related_title">%1$s の他のチャンネル</string>
++    <string name="morphe_blocklist_related_hint">同じ人が他のチャンネルも持っているかもしれません。一緒にブロックするものにチェックを入れてください。</string>
++    <string name="morphe_blocklist_related_block">選択したものをブロック</string>
++    <string name="morphe_blocklist_related_no">結構です</string>
++    <string name="morphe_blocklist_collab_block_one">このチャンネルをブロック</string>
++    <string name="morphe_blocklist_collab_block_all">%1$d チャンネルすべてをブロック</string>
++    <string name="morphe_blocklist_collab_failed">チャンネルが見つかりませんでした。もう一度お試しください</string>
++    <string name="morphe_blocklist_flyout_unblock">チャンネルのブロックを解除</string>
++    <string name="morphe_blocklist_flyout_blocked_toast">%1$s をブロックしました</string>
++    <string name="morphe_blocklist_flyout_unblocked_toast">%1$s のブロックを解除しました</string>
++    <string name="morphe_blocklist_channel_blocked_toast">チャンネルをブロックしました</string>
++    <string name="morphe_blocklist_tab_log">ログ</string>
++    <string name="morphe_blocklist_log_intro">"ブロックリストの動作記録で、このデバイス内にのみ保存されます。動画タイトルやチャンネル名は含まれません。ブロック漏れや、アップデート後に動かなくなったときはエクスポートしてください。"</string>
++    <string name="morphe_blocklist_log_export_button">ログをエクスポート</string>
++    <string name="morphe_blocklist_log_clear_button">ログを消去</string>
++    <string name="morphe_blocklist_log_exported_toast">ログをエクスポートしました</string>
++    <string name="morphe_blocklist_log_cleared_toast">ログを消去しました</string>
++    <string name="morphe_blocklist_export_button">リストをエクスポート</string>
++    <string name="morphe_blocklist_import_button">リストをインポート</string>
++    <string name="morphe_blocklist_restore_button">バックアップを復元</string>
++    <string name="morphe_blocklist_export_done_toast">リストをエクスポートしました</string>
++    <string name="morphe_blocklist_import_done_toast">%1$d チャンネルと %2$d 個のキーワードを追加しました</string>
++    <string name="morphe_blocklist_import_invalid_toast">このファイルはブロックリストではありません</string>
++    <string name="morphe_blocklist_export_failed_toast">ファイルの読み書きができませんでした</string>
++    <string name="morphe_blocklist_restore_done_toast">%1$d チャンネルを復元しました</string>
+ </resources>
+diff --git a/patches/src/main/resources/addresources/values-ko-rKR/youtube/strings.xml b/patches/src/main/resources/addresources/values-ko-rKR/youtube/strings.xml
+index 9c1a466..dc61cdc 100644
+--- a/patches/src/main/resources/addresources/values-ko-rKR/youtube/strings.xml
++++ b/patches/src/main/resources/addresources/values-ko-rKR/youtube/strings.xml
+@@ -2721,4 +2721,76 @@ API 키는 절대로 다른 사람과 공유해서는 안 됩니다. API 키에
+   <string name="morphe_youtube_builtin_search_history_title">검색 기록</string>
+   <string name="morphe_youtube_builtin_search_history_path">설정 &gt; 기록 &amp; 개인정보 보호 &gt; 검색 기록 일시중지 / 삭제</string>
+   <string name="morphe_youtube_builtin_search_history_does">검색 기록을 일시중지하거나 삭제합니다.</string>
++
++    <!-- Blocklist (youtube-block-channel-patch-for-morphe) -->
++    <string name="morphe_blocklist_saved_title">🛡️ 차단한 채널 %1$d개에 앞으로 볼 일 없는 동영상이 %2$s개 있어요.</string>
++    <string name="morphe_blocklist_saved_counting">(집계 중: %1$d/%2$d)</string>
++    <string name="morphe_blocklist_saved_length">⏱️ 이 채널들의 동영상을 이어 붙이면 약 %1$s 분량이에요(실제 재생 시간 기준).</string>
++    <string name="morphe_blocklist_saved_words">🔤 차단한 단어 %1$d개가 %2$s개를 더 숨겼어요.</string>
++    <string name="morphe_blocklist_saved_total">⏳ 전부 봤다면 인생에서 약 %1$s를 썼을 거예요.</string>
++    <string name="morphe_blocklist_saved_hours">%1$d시간</string>
++    <string name="morphe_blocklist_saved_years">%1$s년</string>
++    <string name="morphe_blocklist_saved_days">%1$d일</string>
++    <string name="morphe_blocklist_saved_lotr">반지의 제왕 확장판을 %1$s번 볼 수 있는 시간이에요.</string>
++    <string name="morphe_blocklist_saved_tokyo">파리–도쿄 왕복 %1$s번 동안 천장만 바라보는 시간이죠.</string>
++    <string name="morphe_blocklist_saved_zelda">젤다를 %1$s번 깰 수 있는 시간… 아 참, 그것도 차단했지.</string>
++    <string name="morphe_blocklist_saved_sleep">아니면 꿀잠 %1$s일 치. 침대가 고마워하네요.</string>
++    <string name="morphe_blocklist_name_as_word">채널을 차단할 때 채널 이름도 단어로 차단</string>
++    <string name="morphe_blocklist_log_detailed">자세한 로그(숨긴 동영상마다 한 줄)</string>
++    <string name="morphe_blocklist_alert_toast">⚠️ 차단 목록: 앱 실행 후 숨겨진 항목이 없어요. YouTube가 뭔가 바꿨을 수 있으니 로그를 확인하세요.</string>
++    <string name="morphe_blocklist_search_empty_toast">🙈 표시할 결과 없음: 동영상 %1$s개가 연달아 차단 목록에 걸렸어요. 여긴 볼 거 없어요!</string>
++    <string name="morphe_blocklist_search_block_title">검색결과 없음</string>
++    <string name="morphe_blocklist_search_block_reason">당연하죠: \'%1$s\'은(는) 차단 목록에 있어요.</string>
++    <string name="morphe_blocklist_search_block_stats">내 목록은 채널 %2$d개와 단어 %3$d개를 차단하고, 지금까지 동영상 %1$s개를 막아 줬어요.</string>
++    <string name="morphe_blocklist_search_block_joke_1">정말 스포일러를 보고 싶었어요? 당신을 당신으로부터 지켜 드렸어요. 😌</string>
++    <string name="morphe_blocklist_search_block_joke_2">여긴 볼 거 없어요. 지나가세요. 👮</string>
++    <string name="morphe_blocklist_search_block_joke_3">과거의 내가 안 된다고 했어요. 과거의 나를 믿으세요. 🫡</string>
++    <string name="morphe_blocklist_search_block_joke_4">대신 물 한 잔 마시는 건 어때요? 💧</string>
++    <string name="morphe_blocklist_root_title">차단 목록</string>
++    <string name="morphe_blocklist_screen_title">차단 목록</string>
++    <string name="morphe_blocklist_enabled_title">차단 목록 사용</string>
++    <string name="morphe_blocklist_tab_search">검색</string>
++    <string name="morphe_blocklist_tab_blocked">차단됨</string>
++    <string name="morphe_blocklist_tab_words">단어</string>
++    <string name="morphe_blocklist_search_hint">채널 검색</string>
++    <string name="morphe_blocklist_search_start">찾을 채널 이름을 입력하세요</string>
++    <string name="morphe_blocklist_search_loading">검색 중…</string>
++    <string name="morphe_blocklist_search_none">채널을 찾을 수 없음</string>
++    <string name="morphe_blocklist_search_error">검색하지 못했어요. 연결을 확인하세요.</string>
++    <string name="morphe_blocklist_block_button">차단(%1$d)</string>
++    <string name="morphe_blocklist_already_blocked">이미 차단됨</string>
++    <string name="morphe_blocklist_blocked_empty">"아직 차단한 채널이 없습니다
++    검색 탭이나 동영상 메뉴의 채널 차단 버튼을 사용하세요"</string>
++    <string name="morphe_blocklist_words_hint">제목에서 숨길 단어</string>
++    <string name="morphe_blocklist_words_add">추가</string>
++    <string name="morphe_blocklist_words_empty">아직 차단한 단어가 없어요</string>
++    <string name="morphe_blocklist_word_invalid">단어는 3자 이상이어야 하고 목록에 없어야 해요</string>
++    <string name="morphe_blocklist_remove">삭제</string>
++    <string name="morphe_blocklist_channels_blocked_toast">채널 %1$d개 차단됨</string>
++    <string name="morphe_blocklist_flyout_block">채널 차단</string>
++    <string name="morphe_blocklist_related_title">%1$s의 다른 채널</string>
++    <string name="morphe_blocklist_related_hint">같은 사람이 다른 채널도 운영할 수 있어요. 함께 차단할 채널을 선택하세요.</string>
++    <string name="morphe_blocklist_related_block">선택 항목 차단</string>
++    <string name="morphe_blocklist_related_no">괜찮아요</string>
++    <string name="morphe_blocklist_collab_block_one">이 채널 차단</string>
++    <string name="morphe_blocklist_collab_block_all">채널 %1$d개 모두 차단</string>
++    <string name="morphe_blocklist_collab_failed">채널을 찾지 못했어요. 다시 시도하세요</string>
++    <string name="morphe_blocklist_flyout_unblock">채널 차단 해제</string>
++    <string name="morphe_blocklist_flyout_blocked_toast">%1$s 차단됨</string>
++    <string name="morphe_blocklist_flyout_unblocked_toast">%1$s 차단 해제됨</string>
++    <string name="morphe_blocklist_channel_blocked_toast">채널 차단됨</string>
++    <string name="morphe_blocklist_tab_log">로그</string>
++    <string name="morphe_blocklist_log_intro">"차단 목록이 한 일을 이 기기에만 저장해요. 동영상 제목이나 채널 이름은 담기지 않아요. 놓친 항목이 있거나 업데이트 후 작동하지 않으면 내보내 주세요."</string>
++    <string name="morphe_blocklist_log_export_button">로그 내보내기</string>
++    <string name="morphe_blocklist_log_clear_button">로그 지우기</string>
++    <string name="morphe_blocklist_log_exported_toast">로그를 내보냈어요</string>
++    <string name="morphe_blocklist_log_cleared_toast">로그를 지웠어요</string>
++    <string name="morphe_blocklist_export_button">목록 내보내기</string>
++    <string name="morphe_blocklist_import_button">목록 가져오기</string>
++    <string name="morphe_blocklist_restore_button">백업 복원</string>
++    <string name="morphe_blocklist_export_done_toast">목록을 내보냈어요</string>
++    <string name="morphe_blocklist_import_done_toast">채널 %1$d개와 단어 %2$d개를 추가했어요</string>
++    <string name="morphe_blocklist_import_invalid_toast">차단 목록 파일이 아니에요</string>
++    <string name="morphe_blocklist_export_failed_toast">파일을 읽거나 쓸 수 없어요</string>
++    <string name="morphe_blocklist_restore_done_toast">채널 %1$d개를 복원했어요</string>
+ </resources>
+diff --git a/patches/src/main/resources/addresources/values-nl-rNL/youtube/strings.xml b/patches/src/main/resources/addresources/values-nl-rNL/youtube/strings.xml
+index 29715e9..5cdbad1 100644
+--- a/patches/src/main/resources/addresources/values-nl-rNL/youtube/strings.xml
++++ b/patches/src/main/resources/addresources/values-nl-rNL/youtube/strings.xml
+@@ -2720,4 +2720,76 @@ Tik hier om OpenRouter.ai te openen"</string>
+   <string name="morphe_youtube_builtin_search_history_title">Zoekgeschiedenis</string>
+   <string name="morphe_youtube_builtin_search_history_path">Instellingen &gt; Geschiedenis &amp; privacy &gt; Zoekgeschiedenis pauzeren / wissen</string>
+   <string name="morphe_youtube_builtin_search_history_does">Pauzeert of wist je zoekgeschiedenis.</string>
++
++    <!-- Blocklist (youtube-block-channel-patch-for-morphe) -->
++    <string name="morphe_blocklist_saved_title">🛡️ Je %1$d geblokkeerde kanalen zijn samen goed voor %2$s video\'s die je nooit meer ziet.</string>
++    <string name="morphe_blocklist_saved_counting">(tellen: %1$d/%2$d)</string>
++    <string name="morphe_blocklist_saved_length">⏱️ Achter elkaar duren de video\'s van deze kanalen ongeveer %1$s (op basis van hun echte lengte).</string>
++    <string name="morphe_blocklist_saved_words">🔤 Je %1$d geblokkeerde woorden verborgen er nog %2$s.</string>
++    <string name="morphe_blocklist_saved_total">⏳ Als je ze allemaal had gekeken: ongeveer %1$s van je leven.</string>
++    <string name="morphe_blocklist_saved_hours">%1$d uur</string>
++    <string name="morphe_blocklist_saved_years">%1$s jaar</string>
++    <string name="morphe_blocklist_saved_days">%1$d dagen</string>
++    <string name="morphe_blocklist_saved_lotr">Genoeg om de extended Lord of the Rings %1$s keer te kijken.</string>
++    <string name="morphe_blocklist_saved_tokyo">Dat is %1$s keer Parijs–Tokio en terug, starend naar het plafond.</string>
++    <string name="morphe_blocklist_saved_zelda">Genoeg om Zelda %1$s keer uit te spelen… o wacht, dat is ook geblokkeerd.</string>
++    <string name="morphe_blocklist_saved_sleep">Of %1$s volle nachten slaap. Je bed zegt dankjewel.</string>
++    <string name="morphe_blocklist_name_as_word">Bij het blokkeren van een kanaal ook de kanaalnaam als woord blokkeren</string>
++    <string name="morphe_blocklist_log_detailed">Gedetailleerd logboek (één regel per verborgen video)</string>
++    <string name="morphe_blocklist_alert_toast">⚠️ Blokkeerlijst: er is niets verborgen sinds de app is gestart. YouTube heeft misschien iets veranderd, check het Logboek.</string>
++    <string name="morphe_blocklist_search_empty_toast">🙈 Geen zichtbare resultaten: %1$s video\'s op rij verborgen door je blokkeerlijst. Doorlopen, niets te zien!</string>
++    <string name="morphe_blocklist_search_block_title">Geen resultaten gevonden</string>
++    <string name="morphe_blocklist_search_block_reason">Logisch: \"%1$s\" staat op je blokkeerlijst.</string>
++    <string name="morphe_blocklist_search_block_stats">Je lijst blokkeert %2$d kanalen en %3$d woorden, en heeft je al %1$s video\'s bespaard.</string>
++    <string name="morphe_blocklist_search_block_joke_1">Wilde je echt spoilers? We hebben je tegen jezelf beschermd. 😌</string>
++    <string name="morphe_blocklist_search_block_joke_2">Niets te zien hier. Doorlopen. 👮</string>
++    <string name="morphe_blocklist_search_block_joke_3">Jij van vroeger zei nee. Luister naar jezelf. 🫡</string>
++    <string name="morphe_blocklist_search_block_joke_4">Je kunt ook gewoon een glas water drinken. 💧</string>
++    <string name="morphe_blocklist_root_title">Blokkeerlijst</string>
++    <string name="morphe_blocklist_screen_title">Blokkeerlijst</string>
++    <string name="morphe_blocklist_enabled_title">Blokkeerlijst aanzetten</string>
++    <string name="morphe_blocklist_tab_search">Zoeken</string>
++    <string name="morphe_blocklist_tab_blocked">Geblokkeerd</string>
++    <string name="morphe_blocklist_tab_words">Woorden</string>
++    <string name="morphe_blocklist_search_hint">Zoek een kanaal</string>
++    <string name="morphe_blocklist_search_start">Typ de naam van een kanaal om het te vinden</string>
++    <string name="morphe_blocklist_search_loading">Zoeken…</string>
++    <string name="morphe_blocklist_search_none">Geen kanaal gevonden</string>
++    <string name="morphe_blocklist_search_error">Zoeken mislukt. Controleer je verbinding.</string>
++    <string name="morphe_blocklist_block_button">Blokkeren (%1$d)</string>
++    <string name="morphe_blocklist_already_blocked">Al geblokkeerd</string>
++    <string name="morphe_blocklist_blocked_empty">"Nog geen geblokkeerde kanalen
++    Gebruik het tabblad Zoeken of de knop Kanaal blokkeren in het menu van een video"</string>
++    <string name="morphe_blocklist_words_hint">Een woord om in titels te verbergen</string>
++    <string name="morphe_blocklist_words_add">Toevoegen</string>
++    <string name="morphe_blocklist_words_empty">Nog geen geblokkeerde woorden</string>
++    <string name="morphe_blocklist_word_invalid">Een woord moet minstens 3 tekens hebben en mag nog niet in de lijst staan</string>
++    <string name="morphe_blocklist_remove">Verwijderen</string>
++    <string name="morphe_blocklist_channels_blocked_toast">%1$d kanaal/kanalen geblokkeerd</string>
++    <string name="morphe_blocklist_flyout_block">Kanaal blokkeren</string>
++    <string name="morphe_blocklist_related_title">Andere kanalen van %1$s</string>
++    <string name="morphe_blocklist_related_hint">Dezelfde persoon heeft misschien andere kanalen. Vink aan welke je ook wilt blokkeren.</string>
++    <string name="morphe_blocklist_related_block">Selectie blokkeren</string>
++    <string name="morphe_blocklist_related_no">Nee, bedankt</string>
++    <string name="morphe_blocklist_collab_block_one">Dit kanaal blokkeren</string>
++    <string name="morphe_blocklist_collab_block_all">Alle %1$d kanalen blokkeren</string>
++    <string name="morphe_blocklist_collab_failed">Kanaal niet gevonden, probeer het opnieuw</string>
++    <string name="morphe_blocklist_flyout_unblock">Kanaal deblokkeren</string>
++    <string name="morphe_blocklist_flyout_blocked_toast">%1$s geblokkeerd</string>
++    <string name="morphe_blocklist_flyout_unblocked_toast">%1$s gedeblokkeerd</string>
++    <string name="morphe_blocklist_channel_blocked_toast">Kanaal geblokkeerd</string>
++    <string name="morphe_blocklist_tab_log">Logboek</string>
++    <string name="morphe_blocklist_log_intro">"Wat de blokkeerlijst heeft gedaan, alleen op dit apparaat bewaard. Er staan geen videotitels of kanaalnamen in. Exporteer het als er iets doorheen glipt of na een update niet meer werkt."</string>
++    <string name="morphe_blocklist_log_export_button">Logboek exporteren</string>
++    <string name="morphe_blocklist_log_clear_button">Logboek wissen</string>
++    <string name="morphe_blocklist_log_exported_toast">Logboek geëxporteerd</string>
++    <string name="morphe_blocklist_log_cleared_toast">Logboek gewist</string>
++    <string name="morphe_blocklist_export_button">Lijst exporteren</string>
++    <string name="morphe_blocklist_import_button">Lijst importeren</string>
++    <string name="morphe_blocklist_restore_button">Back-up terugzetten</string>
++    <string name="morphe_blocklist_export_done_toast">Lijst geëxporteerd</string>
++    <string name="morphe_blocklist_import_done_toast">%1$d kanaal/kanalen en %2$d woord(en) toegevoegd</string>
++    <string name="morphe_blocklist_import_invalid_toast">Dit bestand is geen blokkeerlijst</string>
++    <string name="morphe_blocklist_export_failed_toast">Het bestand kon niet worden gelezen of geschreven</string>
++    <string name="morphe_blocklist_restore_done_toast">%1$d kanaal/kanalen teruggezet</string>
+ </resources>
+diff --git a/patches/src/main/resources/addresources/values-pl-rPL/youtube/strings.xml b/patches/src/main/resources/addresources/values-pl-rPL/youtube/strings.xml
+index b5c5517..9bc0ae3 100644
+--- a/patches/src/main/resources/addresources/values-pl-rPL/youtube/strings.xml
++++ b/patches/src/main/resources/addresources/values-pl-rPL/youtube/strings.xml
+@@ -2719,4 +2719,76 @@ AVC (H.264)
+   <string name="morphe_youtube_builtin_search_history_title">Historia wyszukiwania</string>
+   <string name="morphe_youtube_builtin_search_history_path">Ustawienia &gt; Historia i prywatność &gt; Wstrzymaj / Wyczyść historię wyszukiwania</string>
+   <string name="morphe_youtube_builtin_search_history_does">Wstrzymuje lub czyści Twoją historię wyszukiwania.</string>
++
++    <!-- Blocklist (youtube-block-channel-patch-for-morphe) -->
++    <string name="morphe_blocklist_saved_title">🛡️ Twoje %1$d zablokowane kanały to łącznie %2$s filmów, których już nigdy nie zobaczysz.</string>
++    <string name="morphe_blocklist_saved_counting">(liczenie: %1$d/%2$d)</string>
++    <string name="morphe_blocklist_saved_length">⏱️ Puszczone jeden po drugim, filmy tych kanałów trwają około %1$s (według ich prawdziwej długości).</string>
++    <string name="morphe_blocklist_saved_words">🔤 Twoje %1$d zablokowane słowa ukryły jeszcze %2$s.</string>
++    <string name="morphe_blocklist_saved_total">⏳ Gdyby obejrzeć je wszystkie: około %1$s twojego życia.</string>
++    <string name="morphe_blocklist_saved_hours">%1$d godz.</string>
++    <string name="morphe_blocklist_saved_years">%1$s lat</string>
++    <string name="morphe_blocklist_saved_days">%1$d dni</string>
++    <string name="morphe_blocklist_saved_lotr">Wystarczy, żeby obejrzeć rozszerzonego Władcę Pierścieni %1$s razy.</string>
++    <string name="morphe_blocklist_saved_tokyo">To %1$s lotów Paryż–Tokio w obie strony z gapieniem się w sufit.</string>
++    <string name="morphe_blocklist_saved_zelda">Wystarczy, żeby przejść Zeldę %1$s razy… a nie, to też jest zablokowane.</string>
++    <string name="morphe_blocklist_saved_sleep">Albo %1$s przespanych nocy. Twoje łóżko dziękuje.</string>
++    <string name="morphe_blocklist_name_as_word">Przy blokowaniu kanału blokuj też jego nazwę jako słowo</string>
++    <string name="morphe_blocklist_log_detailed">Szczegółowy dziennik (jedna linia na ukryty film)</string>
++    <string name="morphe_blocklist_alert_toast">⚠️ Lista blokowania: od uruchomienia aplikacji nic nie zostało ukryte. YouTube mógł coś zmienić, sprawdź Dziennik.</string>
++    <string name="morphe_blocklist_search_empty_toast">🙈 Brak widocznych wyników: %1$s filmów z rzędu ukrytych przez twoją listę blokowania. Nie ma tu nic do oglądania!</string>
++    <string name="morphe_blocklist_search_block_title">Brak wyników</string>
++    <string name="morphe_blocklist_search_block_reason">Nic dziwnego: „%1$s” jest na twojej liście blokowania.</string>
++    <string name="morphe_blocklist_search_block_stats">Twoja lista blokuje %2$d kanałów i %3$d słów, i oszczędziła ci już %1$s filmów.</string>
++    <string name="morphe_blocklist_search_block_joke_1">Serio chciałeś spoilerów? Uratowaliśmy cię przed samym sobą. 😌</string>
++    <string name="morphe_blocklist_search_block_joke_2">Nie ma tu nic ciekawego. Rozejść się. 👮</string>
++    <string name="morphe_blocklist_search_block_joke_3">Ty z przeszłości powiedziałeś nie. Słuchaj go. 🫡</string>
++    <string name="morphe_blocklist_search_block_joke_4">Może zamiast tego napij się wody? 💧</string>
++    <string name="morphe_blocklist_root_title">Lista blokowania</string>
++    <string name="morphe_blocklist_screen_title">Lista blokowania</string>
++    <string name="morphe_blocklist_enabled_title">Włącz listę blokowania</string>
++    <string name="morphe_blocklist_tab_search">Szukaj</string>
++    <string name="morphe_blocklist_tab_blocked">Zablokowane</string>
++    <string name="morphe_blocklist_tab_words">Słowa</string>
++    <string name="morphe_blocklist_search_hint">Szukaj kanału</string>
++    <string name="morphe_blocklist_search_start">Wpisz nazwę kanału, aby go znaleźć</string>
++    <string name="morphe_blocklist_search_loading">Szukam…</string>
++    <string name="morphe_blocklist_search_none">Nie znaleziono kanału</string>
++    <string name="morphe_blocklist_search_error">Wyszukiwanie nie powiodło się. Sprawdź połączenie.</string>
++    <string name="morphe_blocklist_block_button">Zablokuj (%1$d)</string>
++    <string name="morphe_blocklist_already_blocked">Już zablokowany</string>
++    <string name="morphe_blocklist_blocked_empty">"Brak zablokowanych kanałów
++    Użyj karty Szukaj lub przycisku Zablokuj kanał w menu filmu"</string>
++    <string name="morphe_blocklist_words_hint">Słowo do ukrycia w tytułach</string>
++    <string name="morphe_blocklist_words_add">Dodaj</string>
++    <string name="morphe_blocklist_words_empty">Brak zablokowanych słów</string>
++    <string name="morphe_blocklist_word_invalid">Słowo musi mieć co najmniej 3 znaki i nie może już być na liście</string>
++    <string name="morphe_blocklist_remove">Usuń</string>
++    <string name="morphe_blocklist_channels_blocked_toast">Zablokowane kanały: %1$d</string>
++    <string name="morphe_blocklist_flyout_block">Zablokuj kanał</string>
++    <string name="morphe_blocklist_related_title">Inne kanały: %1$s</string>
++    <string name="morphe_blocklist_related_hint">Ta sama osoba może mieć inne kanały. Zaznacz te, które też chcesz zablokować.</string>
++    <string name="morphe_blocklist_related_block">Zablokuj zaznaczone</string>
++    <string name="morphe_blocklist_related_no">Nie, dzięki</string>
++    <string name="morphe_blocklist_collab_block_one">Zablokuj ten kanał</string>
++    <string name="morphe_blocklist_collab_block_all">Zablokuj wszystkie kanały (%1$d)</string>
++    <string name="morphe_blocklist_collab_failed">Nie udało się znaleźć kanału, spróbuj ponownie</string>
++    <string name="morphe_blocklist_flyout_unblock">Odblokuj kanał</string>
++    <string name="morphe_blocklist_flyout_blocked_toast">Zablokowano: %1$s</string>
++    <string name="morphe_blocklist_flyout_unblocked_toast">Odblokowano: %1$s</string>
++    <string name="morphe_blocklist_channel_blocked_toast">Kanał zablokowany</string>
++    <string name="morphe_blocklist_tab_log">Dziennik</string>
++    <string name="morphe_blocklist_log_intro">"Co zrobiła lista blokowania, zapisane tylko na tym urządzeniu. Nie zawiera tytułów filmów ani nazw kanałów. Wyeksportuj go, jeśli coś się prześlizgnie albo przestanie działać po aktualizacji."</string>
++    <string name="morphe_blocklist_log_export_button">Eksportuj dziennik</string>
++    <string name="morphe_blocklist_log_clear_button">Wyczyść dziennik</string>
++    <string name="morphe_blocklist_log_exported_toast">Dziennik wyeksportowany</string>
++    <string name="morphe_blocklist_log_cleared_toast">Dziennik wyczyszczony</string>
++    <string name="morphe_blocklist_export_button">Eksportuj listę</string>
++    <string name="morphe_blocklist_import_button">Importuj listę</string>
++    <string name="morphe_blocklist_restore_button">Przywróć kopię zapasową</string>
++    <string name="morphe_blocklist_export_done_toast">Lista wyeksportowana</string>
++    <string name="morphe_blocklist_import_done_toast">Dodano kanały: %1$d, słowa: %2$d</string>
++    <string name="morphe_blocklist_import_invalid_toast">Ten plik nie jest listą blokowania</string>
++    <string name="morphe_blocklist_export_failed_toast">Nie udało się odczytać ani zapisać pliku</string>
++    <string name="morphe_blocklist_restore_done_toast">Przywrócono kanały: %1$d</string>
+ </resources>
+diff --git a/patches/src/main/resources/addresources/values-pt-rBR/youtube/strings.xml b/patches/src/main/resources/addresources/values-pt-rBR/youtube/strings.xml
+index 2ec9883..abc7172 100644
+--- a/patches/src/main/resources/addresources/values-pt-rBR/youtube/strings.xml
++++ b/patches/src/main/resources/addresources/values-pt-rBR/youtube/strings.xml
+@@ -2722,4 +2722,76 @@ Toque aqui para abrir OpenRouter.ai"</string>
+   <string name="morphe_youtube_builtin_search_history_title">Histórico de pesquisa</string>
+   <string name="morphe_youtube_builtin_search_history_path">Configurações &gt; Histórico &amp; privacidade &gt; Pausar / Limpar histórico de pesquisa</string>
+   <string name="morphe_youtube_builtin_search_history_does">Pausa ou limpa o seu histórico de pesquisa.</string>
++
++    <!-- Blocklist (youtube-block-channel-patch-for-morphe) -->
++    <string name="morphe_blocklist_saved_title">🛡️ Seus %1$d canais bloqueados somam %2$s vídeos que você nunca vai ver.</string>
++    <string name="morphe_blocklist_saved_counting">(contando: %1$d/%2$d)</string>
++    <string name="morphe_blocklist_saved_length">⏱️ Um atrás do outro, os vídeos desses canais duram cerca de %1$s (pela duração real).</string>
++    <string name="morphe_blocklist_saved_words">🔤 Suas %1$d palavras bloqueadas esconderam mais %2$s.</string>
++    <string name="morphe_blocklist_saved_total">⏳ Se você tivesse assistido a todos: cerca de %1$s da sua vida.</string>
++    <string name="morphe_blocklist_saved_hours">%1$d horas</string>
++    <string name="morphe_blocklist_saved_years">%1$s anos</string>
++    <string name="morphe_blocklist_saved_days">%1$d dias</string>
++    <string name="morphe_blocklist_saved_lotr">Dá pra assistir O Senhor dos Anéis em versão estendida %1$s vezes.</string>
++    <string name="morphe_blocklist_saved_tokyo">Ou %1$s viagens de ida e volta São Paulo–Tóquio olhando pro teto.</string>
++    <string name="morphe_blocklist_saved_zelda">Dá pra zerar Zelda %1$s vezes… ah não, isso também tá bloqueado.</string>
++    <string name="morphe_blocklist_saved_sleep">Ou %1$s noites inteiras de sono. Sua cama agradece.</string>
++    <string name="morphe_blocklist_name_as_word">Bloquear também o nome do canal como palavra ao bloquear um canal</string>
++    <string name="morphe_blocklist_log_detailed">Registro detalhado (uma linha por vídeo oculto)</string>
++    <string name="morphe_blocklist_alert_toast">⚠️ Lista de bloqueio: nada foi ocultado desde que o app abriu. Talvez o YouTube tenha mudado algo, confira o Registro.</string>
++    <string name="morphe_blocklist_search_empty_toast">🙈 Nenhum resultado visível: %1$s vídeos seguidos ocultados pela sua lista de bloqueio. Nada pra ver aqui!</string>
++    <string name="morphe_blocklist_search_block_title">Nenhum resultado encontrado</string>
++    <string name="morphe_blocklist_search_block_reason">Claro: \"%1$s\" está na sua lista de bloqueio.</string>
++    <string name="morphe_blocklist_search_block_stats">Sua lista bloqueia %2$d canais e %3$d palavras, e já te poupou de %1$s vídeos.</string>
++    <string name="morphe_blocklist_search_block_joke_1">Você queria mesmo levar spoiler? A gente te salvou de você mesmo. 😌</string>
++    <string name="morphe_blocklist_search_block_joke_2">Circulando, circulando, nada pra ver aqui. 👮</string>
++    <string name="morphe_blocklist_search_block_joke_3">O você do passado disse não. Escuta ele. 🫡</string>
++    <string name="morphe_blocklist_search_block_joke_4">Que tal beber um copo d\'água em vez disso? 💧</string>
++    <string name="morphe_blocklist_root_title">Lista de bloqueio</string>
++    <string name="morphe_blocklist_screen_title">Lista de bloqueio</string>
++    <string name="morphe_blocklist_enabled_title">Ativar lista de bloqueio</string>
++    <string name="morphe_blocklist_tab_search">Pesquisar</string>
++    <string name="morphe_blocklist_tab_blocked">Bloqueados</string>
++    <string name="morphe_blocklist_tab_words">Palavras</string>
++    <string name="morphe_blocklist_search_hint">Pesquisar um canal</string>
++    <string name="morphe_blocklist_search_start">Digite o nome de um canal para encontrá-lo</string>
++    <string name="morphe_blocklist_search_loading">Pesquisando…</string>
++    <string name="morphe_blocklist_search_none">Nenhum canal encontrado</string>
++    <string name="morphe_blocklist_search_error">A pesquisa falhou. Verifique sua conexão.</string>
++    <string name="morphe_blocklist_block_button">Bloquear (%1$d)</string>
++    <string name="morphe_blocklist_already_blocked">Já bloqueado</string>
++    <string name="morphe_blocklist_blocked_empty">"Nenhum canal bloqueado ainda
++    Use a aba Pesquisar ou o botão Bloquear canal no menu de um vídeo"</string>
++    <string name="morphe_blocklist_words_hint">Uma palavra para ocultar nos títulos</string>
++    <string name="morphe_blocklist_words_add">Adicionar</string>
++    <string name="morphe_blocklist_words_empty">Nenhuma palavra bloqueada ainda</string>
++    <string name="morphe_blocklist_word_invalid">A palavra precisa ter pelo menos 3 caracteres e não pode já estar na lista</string>
++    <string name="morphe_blocklist_remove">Remover</string>
++    <string name="morphe_blocklist_channels_blocked_toast">%1$d canal(is) bloqueado(s)</string>
++    <string name="morphe_blocklist_flyout_block">Bloquear canal</string>
++    <string name="morphe_blocklist_related_title">Outros canais de %1$s</string>
++    <string name="morphe_blocklist_related_hint">A mesma pessoa pode ter outros canais. Marque os que também quer bloquear.</string>
++    <string name="morphe_blocklist_related_block">Bloquear seleção</string>
++    <string name="morphe_blocklist_related_no">Não, obrigado</string>
++    <string name="morphe_blocklist_collab_block_one">Bloquear este canal</string>
++    <string name="morphe_blocklist_collab_block_all">Bloquear os %1$d canais</string>
++    <string name="morphe_blocklist_collab_failed">Canal não encontrado, tente de novo</string>
++    <string name="morphe_blocklist_flyout_unblock">Desbloquear canal</string>
++    <string name="morphe_blocklist_flyout_blocked_toast">%1$s bloqueado</string>
++    <string name="morphe_blocklist_flyout_unblocked_toast">%1$s desbloqueado</string>
++    <string name="morphe_blocklist_channel_blocked_toast">Canal bloqueado</string>
++    <string name="morphe_blocklist_tab_log">Registro</string>
++    <string name="morphe_blocklist_log_intro">"O que a lista de bloqueio fez, guardado só neste dispositivo. Não contém títulos de vídeos nem nomes de canais. Exporte se algo passar batido ou parar de funcionar depois de uma atualização."</string>
++    <string name="morphe_blocklist_log_export_button">Exportar o registro</string>
++    <string name="morphe_blocklist_log_clear_button">Limpar o registro</string>
++    <string name="morphe_blocklist_log_exported_toast">Registro exportado</string>
++    <string name="morphe_blocklist_log_cleared_toast">Registro limpo</string>
++    <string name="morphe_blocklist_export_button">Exportar a lista</string>
++    <string name="morphe_blocklist_import_button">Importar uma lista</string>
++    <string name="morphe_blocklist_restore_button">Restaurar o backup</string>
++    <string name="morphe_blocklist_export_done_toast">Lista exportada</string>
++    <string name="morphe_blocklist_import_done_toast">%1$d canal(is) e %2$d palavra(s) adicionados</string>
++    <string name="morphe_blocklist_import_invalid_toast">Este arquivo não é uma lista de bloqueio</string>
++    <string name="morphe_blocklist_export_failed_toast">Não foi possível ler ou gravar o arquivo</string>
++    <string name="morphe_blocklist_restore_done_toast">%1$d canal(is) restaurado(s)</string>
+ </resources>
+diff --git a/patches/src/main/resources/addresources/values-ru-rRU/youtube/strings.xml b/patches/src/main/resources/addresources/values-ru-rRU/youtube/strings.xml
+index 651dfb9..2ae40e7 100644
+--- a/patches/src/main/resources/addresources/values-ru-rRU/youtube/strings.xml
++++ b/patches/src/main/resources/addresources/values-ru-rRU/youtube/strings.xml
+@@ -2720,4 +2720,76 @@ AVC (H.264)
+   <string name="morphe_youtube_builtin_search_history_title">История поиска</string>
+   <string name="morphe_youtube_builtin_search_history_path">Настройки &gt; История и конфиденциальность &gt; Приостановить / Очистить историю поиска</string>
+   <string name="morphe_youtube_builtin_search_history_does">Приостанавливает или очищает историю поиска.</string>
++
++    <!-- Blocklist (youtube-block-channel-patch-for-morphe) -->
++    <string name="morphe_blocklist_saved_title">🛡️ Твои %1$d заблокированных каналов — это %2$s видео, которые ты никогда не увидишь.</string>
++    <string name="morphe_blocklist_saved_counting">(подсчёт: %1$d/%2$d)</string>
++    <string name="morphe_blocklist_saved_length">⏱️ Подряд видео этих каналов длятся примерно %1$s (по их реальной длительности).</string>
++    <string name="morphe_blocklist_saved_words">🔤 Твои заблокированные слова (%1$d) скрыли ещё %2$s.</string>
++    <string name="morphe_blocklist_saved_total">⏳ Если бы ты посмотрел их все: примерно %1$s твоей жизни.</string>
++    <string name="morphe_blocklist_saved_hours">%1$d ч</string>
++    <string name="morphe_blocklist_saved_years">%1$s г.</string>
++    <string name="morphe_blocklist_saved_days">%1$d дн.</string>
++    <string name="morphe_blocklist_saved_lotr">Хватит, чтобы посмотреть расширенную версию «Властелина колец» %1$s раз.</string>
++    <string name="morphe_blocklist_saved_tokyo">Это %1$s перелётов Москва–Токио туда и обратно, глядя в потолок.</string>
++    <string name="morphe_blocklist_saved_zelda">Хватит, чтобы пройти Zelda %1$s раз… ой, она ведь тоже заблокирована.</string>
++    <string name="morphe_blocklist_saved_sleep">Или %1$s полноценных ночей сна. Твоя кровать говорит спасибо.</string>
++    <string name="morphe_blocklist_name_as_word">При блокировке канала также блокировать его название как слово</string>
++    <string name="morphe_blocklist_log_detailed">Подробный журнал (одна строка на скрытое видео)</string>
++    <string name="morphe_blocklist_alert_toast">⚠️ Чёрный список: с запуска приложения ничего не скрыто. Возможно, YouTube что-то изменил, загляни в Журнал.</string>
++    <string name="morphe_blocklist_search_empty_toast">🙈 Нет видимых результатов: %1$s видео подряд скрыто чёрным списком. Тут не на что смотреть!</string>
++    <string name="morphe_blocklist_search_block_title">Ничего не найдено</string>
++    <string name="morphe_blocklist_search_block_reason">Ещё бы: «%1$s» в твоём чёрном списке.</string>
++    <string name="morphe_blocklist_search_block_stats">Твой список блокирует каналов: %2$d, слов: %3$d, и уже уберёг тебя от %1$s видео.</string>
++    <string name="morphe_blocklist_search_block_joke_1">Ты правда хотел спойлеров? Мы спасли тебя от самого себя. 😌</string>
++    <string name="morphe_blocklist_search_block_joke_2">Проходим, не задерживаемся, тут не на что смотреть. 👮</string>
++    <string name="morphe_blocklist_search_block_joke_3">Ты из прошлого сказал «нет». Послушай себя. 🫡</string>
++    <string name="morphe_blocklist_search_block_joke_4">Можно вместо этого выпить стакан воды. 💧</string>
++    <string name="morphe_blocklist_root_title">Чёрный список</string>
++    <string name="morphe_blocklist_screen_title">Чёрный список</string>
++    <string name="morphe_blocklist_enabled_title">Включить чёрный список</string>
++    <string name="morphe_blocklist_tab_search">Поиск</string>
++    <string name="morphe_blocklist_tab_blocked">Каналы</string>
++    <string name="morphe_blocklist_tab_words">Слова</string>
++    <string name="morphe_blocklist_search_hint">Найти канал</string>
++    <string name="morphe_blocklist_search_start">Введи название канала, чтобы найти его</string>
++    <string name="morphe_blocklist_search_loading">Поиск…</string>
++    <string name="morphe_blocklist_search_none">Каналы не найдены</string>
++    <string name="morphe_blocklist_search_error">Ошибка поиска. Проверь подключение.</string>
++    <string name="morphe_blocklist_block_button">Заблокировать (%1$d)</string>
++    <string name="morphe_blocklist_already_blocked">Уже заблокирован</string>
++    <string name="morphe_blocklist_blocked_empty">"Заблокированных каналов пока нет
++    Используйте вкладку Поиск или кнопку Заблокировать канал в меню видео"</string>
++    <string name="morphe_blocklist_words_hint">Слово, которое скрыть в названиях</string>
++    <string name="morphe_blocklist_words_add">Добавить</string>
++    <string name="morphe_blocklist_words_empty">Заблокированных слов пока нет</string>
++    <string name="morphe_blocklist_word_invalid">Слово должно быть не короче 3 символов и ещё не быть в списке</string>
++    <string name="morphe_blocklist_remove">Удалить</string>
++    <string name="morphe_blocklist_channels_blocked_toast">Заблокировано каналов: %1$d</string>
++    <string name="morphe_blocklist_flyout_block">Заблокировать канал</string>
++    <string name="morphe_blocklist_related_title">Другие каналы %1$s</string>
++    <string name="morphe_blocklist_related_hint">У этого автора могут быть и другие каналы. Отметь те, что тоже заблокировать.</string>
++    <string name="morphe_blocklist_related_block">Заблокировать выбранные</string>
++    <string name="morphe_blocklist_related_no">Нет, спасибо</string>
++    <string name="morphe_blocklist_collab_block_one">Заблокировать этот канал</string>
++    <string name="morphe_blocklist_collab_block_all">Заблокировать все каналы (%1$d)</string>
++    <string name="morphe_blocklist_collab_failed">Канал не найден, попробуй ещё раз</string>
++    <string name="morphe_blocklist_flyout_unblock">Разблокировать канал</string>
++    <string name="morphe_blocklist_flyout_blocked_toast">%1$s: заблокирован</string>
++    <string name="morphe_blocklist_flyout_unblocked_toast">%1$s: разблокирован</string>
++    <string name="morphe_blocklist_channel_blocked_toast">Канал заблокирован</string>
++    <string name="morphe_blocklist_tab_log">Журнал</string>
++    <string name="morphe_blocklist_log_intro">"Что сделал чёрный список. Хранится только на этом устройстве, без названий видео и каналов. Экспортируй его, если что-то проскочило или перестало работать после обновления."</string>
++    <string name="morphe_blocklist_log_export_button">Экспортировать журнал</string>
++    <string name="morphe_blocklist_log_clear_button">Очистить журнал</string>
++    <string name="morphe_blocklist_log_exported_toast">Журнал экспортирован</string>
++    <string name="morphe_blocklist_log_cleared_toast">Журнал очищен</string>
++    <string name="morphe_blocklist_export_button">Экспортировать список</string>
++    <string name="morphe_blocklist_import_button">Импортировать список</string>
++    <string name="morphe_blocklist_restore_button">Восстановить из копии</string>
++    <string name="morphe_blocklist_export_done_toast">Список экспортирован</string>
++    <string name="morphe_blocklist_import_done_toast">Добавлено каналов: %1$d, слов: %2$d</string>
++    <string name="morphe_blocklist_import_invalid_toast">Этот файл не является чёрным списком</string>
++    <string name="morphe_blocklist_export_failed_toast">Не удалось прочитать или записать файл</string>
++    <string name="morphe_blocklist_restore_done_toast">Восстановлено каналов: %1$d</string>
+ </resources>
+diff --git a/patches/src/main/resources/addresources/values-th-rTH/youtube/strings.xml b/patches/src/main/resources/addresources/values-th-rTH/youtube/strings.xml
+index 7b0a8e0..73eeb4b 100644
+--- a/patches/src/main/resources/addresources/values-th-rTH/youtube/strings.xml
++++ b/patches/src/main/resources/addresources/values-th-rTH/youtube/strings.xml
+@@ -2720,4 +2720,76 @@ AVC (H.264)
+   <string name="morphe_youtube_builtin_search_history_title">ประวัติการค้นหา</string>
+   <string name="morphe_youtube_builtin_search_history_path">การตั้งค่า &gt; ประวัติ &amp; ความเป็นส่วนตัว &gt; หยุดชั่วคราว / ล้างประวัติการค้นหา</string>
+   <string name="morphe_youtube_builtin_search_history_does">หยุดชั่วคราวหรือล้างประวัติการค้นหาของคุณ</string>
++
++    <!-- Blocklist (youtube-block-channel-patch-for-morphe) -->
++    <string name="morphe_blocklist_saved_title">🛡️ %1$d ช่องที่คุณบล็อกรวมกันมี %2$s วิดีโอที่คุณจะไม่ต้องเห็นอีกเลย</string>
++    <string name="morphe_blocklist_saved_counting">(กำลังนับ: %1$d/%2$d)</string>
++    <string name="morphe_blocklist_saved_length">⏱️ ถ้าเปิดต่อกันรวดเดียว วิดีโอของช่องเหล่านี้ยาวประมาณ %1$s (จากความยาวจริง)</string>
++    <string name="morphe_blocklist_saved_words">🔤 คำที่คุณบล็อก %1$d คำซ่อนเพิ่มอีก %2$s วิดีโอ</string>
++    <string name="morphe_blocklist_saved_total">⏳ ถ้าดูครบทั้งหมด: เสียเวลาชีวิตไปประมาณ %1$s</string>
++    <string name="morphe_blocklist_saved_hours">%1$d ชั่วโมง</string>
++    <string name="morphe_blocklist_saved_years">%1$s ปี</string>
++    <string name="morphe_blocklist_saved_days">%1$d วัน</string>
++    <string name="morphe_blocklist_saved_lotr">พอจะดูเดอะลอร์ดออฟเดอะริงส์ฉบับขยายได้ %1$s รอบ</string>
++    <string name="morphe_blocklist_saved_tokyo">เท่ากับบินไปกลับปารีส–โตเกียว %1$s รอบโดยนั่งจ้องเพดาน</string>
++    <string name="morphe_blocklist_saved_zelda">พอจะเล่น Zelda จบได้ %1$s รอบ… อ้าว อันนั้นก็โดนบล็อกไปแล้วนี่</string>
++    <string name="morphe_blocklist_saved_sleep">หรือนอนหลับเต็มอิ่ม %1$s คืน เตียงของคุณฝากขอบคุณ</string>
++    <string name="morphe_blocklist_name_as_word">เมื่อบล็อกช่อง ให้บล็อกชื่อช่องเป็นคำด้วย</string>
++    <string name="morphe_blocklist_log_detailed">บันทึกแบบละเอียด (หนึ่งบรรทัดต่อวิดีโอที่ซ่อน)</string>
++    <string name="morphe_blocklist_alert_toast">⚠️ รายการบล็อก: ยังไม่มีอะไรถูกซ่อนตั้งแต่เปิดแอป YouTube อาจเปลี่ยนอะไรบางอย่าง ลองดูบันทึก</string>
++    <string name="morphe_blocklist_search_empty_toast">🙈 ไม่มีผลลัพธ์ที่แสดงได้: วิดีโอ %1$s รายการติดกันถูกรายการบล็อกซ่อนไว้ ไม่มีอะไรให้ดูตรงนี้!</string>
++    <string name="morphe_blocklist_search_block_title">ไม่พบผลการค้นหา</string>
++    <string name="morphe_blocklist_search_block_reason">แน่นอนสิ: \"%1$s\" อยู่ในรายการบล็อกของคุณ</string>
++    <string name="morphe_blocklist_search_block_stats">รายการของคุณบล็อก %2$d ช่องและ %3$d คำ และช่วยให้คุณรอดจาก %1$s วิดีโอแล้ว</string>
++    <string name="morphe_blocklist_search_block_joke_1">อยากโดนสปอยล์จริงเหรอ? เราช่วยคุณจากตัวคุณเองแล้วนะ 😌</string>
++    <string name="morphe_blocklist_search_block_joke_2">ไม่มีอะไรให้ดูตรงนี้ เชิญเดินต่อ 👮</string>
++    <string name="morphe_blocklist_search_block_joke_3">ตัวคุณในอดีตบอกว่าไม่ ฟังตัวเองในอดีตหน่อย 🫡</string>
++    <string name="morphe_blocklist_search_block_joke_4">ไปดื่มน้ำสักแก้วแทนดีกว่าไหม 💧</string>
++    <string name="morphe_blocklist_root_title">รายการบล็อก</string>
++    <string name="morphe_blocklist_screen_title">รายการบล็อก</string>
++    <string name="morphe_blocklist_enabled_title">เปิดใช้รายการบล็อก</string>
++    <string name="morphe_blocklist_tab_search">ค้นหา</string>
++    <string name="morphe_blocklist_tab_blocked">บล็อกแล้ว</string>
++    <string name="morphe_blocklist_tab_words">คำ</string>
++    <string name="morphe_blocklist_search_hint">ค้นหาช่อง</string>
++    <string name="morphe_blocklist_search_start">พิมพ์ชื่อช่องเพื่อค้นหา</string>
++    <string name="morphe_blocklist_search_loading">กำลังค้นหา…</string>
++    <string name="morphe_blocklist_search_none">ไม่พบช่อง</string>
++    <string name="morphe_blocklist_search_error">ค้นหาไม่สำเร็จ ตรวจสอบการเชื่อมต่อ</string>
++    <string name="morphe_blocklist_block_button">บล็อก (%1$d)</string>
++    <string name="morphe_blocklist_already_blocked">บล็อกแล้ว</string>
++    <string name="morphe_blocklist_blocked_empty">"ยังไม่มีช่องที่ถูกบล็อก
++    ใช้แท็บค้นหา หรือปุ่มบล็อกช่องในเมนูของวิดีโอ"</string>
++    <string name="morphe_blocklist_words_hint">คำที่จะซ่อนในชื่อวิดีโอ</string>
++    <string name="morphe_blocklist_words_add">เพิ่ม</string>
++    <string name="morphe_blocklist_words_empty">ยังไม่มีคำที่บล็อก</string>
++    <string name="morphe_blocklist_word_invalid">คำต้องมีอย่างน้อย 3 ตัวอักษรและต้องยังไม่อยู่ในรายการ</string>
++    <string name="morphe_blocklist_remove">นำออก</string>
++    <string name="morphe_blocklist_channels_blocked_toast">บล็อกแล้ว %1$d ช่อง</string>
++    <string name="morphe_blocklist_flyout_block">บล็อกช่อง</string>
++    <string name="morphe_blocklist_related_title">ช่องอื่นของ %1$s</string>
++    <string name="morphe_blocklist_related_hint">คนเดียวกันอาจมีช่องอื่นด้วย ติ๊กช่องที่จะบล็อกไปพร้อมกัน</string>
++    <string name="morphe_blocklist_related_block">บล็อกที่เลือก</string>
++    <string name="morphe_blocklist_related_no">ไม่เป็นไร</string>
++    <string name="morphe_blocklist_collab_block_one">บล็อกช่องนี้</string>
++    <string name="morphe_blocklist_collab_block_all">บล็อกทั้ง %1$d ช่อง</string>
++    <string name="morphe_blocklist_collab_failed">หาช่องนี้ไม่เจอ ลองอีกครั้ง</string>
++    <string name="morphe_blocklist_flyout_unblock">เลิกบล็อกช่อง</string>
++    <string name="morphe_blocklist_flyout_blocked_toast">บล็อก %1$s แล้ว</string>
++    <string name="morphe_blocklist_flyout_unblocked_toast">เลิกบล็อก %1$s แล้ว</string>
++    <string name="morphe_blocklist_channel_blocked_toast">บล็อกช่องแล้ว</string>
++    <string name="morphe_blocklist_tab_log">บันทึก</string>
++    <string name="morphe_blocklist_log_intro">"สิ่งที่รายการบล็อกทำ เก็บไว้ในอุปกรณ์นี้เท่านั้น ไม่มีชื่อวิดีโอหรือชื่อช่องใดๆ ส่งออกได้หากมีอะไรหลุดรอดหรือหยุดทำงานหลังอัปเดต"</string>
++    <string name="morphe_blocklist_log_export_button">ส่งออกบันทึก</string>
++    <string name="morphe_blocklist_log_clear_button">ล้างบันทึก</string>
++    <string name="morphe_blocklist_log_exported_toast">ส่งออกบันทึกแล้ว</string>
++    <string name="morphe_blocklist_log_cleared_toast">ล้างบันทึกแล้ว</string>
++    <string name="morphe_blocklist_export_button">ส่งออกรายการ</string>
++    <string name="morphe_blocklist_import_button">นำเข้ารายการ</string>
++    <string name="morphe_blocklist_restore_button">กู้คืนข้อมูลสำรอง</string>
++    <string name="morphe_blocklist_export_done_toast">ส่งออกรายการแล้ว</string>
++    <string name="morphe_blocklist_import_done_toast">เพิ่ม %1$d ช่องและ %2$d คำแล้ว</string>
++    <string name="morphe_blocklist_import_invalid_toast">ไฟล์นี้ไม่ใช่รายการบล็อก</string>
++    <string name="morphe_blocklist_export_failed_toast">อ่านหรือเขียนไฟล์ไม่ได้</string>
++    <string name="morphe_blocklist_restore_done_toast">กู้คืน %1$d ช่องแล้ว</string>
+ </resources>
+diff --git a/patches/src/main/resources/addresources/values-tr-rTR/youtube/strings.xml b/patches/src/main/resources/addresources/values-tr-rTR/youtube/strings.xml
+index 2bddede..07f179e 100644
+--- a/patches/src/main/resources/addresources/values-tr-rTR/youtube/strings.xml
++++ b/patches/src/main/resources/addresources/values-tr-rTR/youtube/strings.xml
+@@ -2721,4 +2721,76 @@ OpenRouter.ai'yi açmak için buraya dokunun"</string>
+   <string name="morphe_youtube_builtin_search_history_title">Arama geçmişi</string>
+   <string name="morphe_youtube_builtin_search_history_path">Ayarlar &gt; Geçmiş ve gizlilik &gt; Arama geçmişini duraklat / temizle</string>
+   <string name="morphe_youtube_builtin_search_history_does">Arama geçmişinizi duraklatır veya temizler.</string>
++
++    <!-- Blocklist (youtube-block-channel-patch-for-morphe) -->
++    <string name="morphe_blocklist_saved_title">🛡️ Engellediğin %1$d kanal, bir daha asla görmeyeceğin toplam %2$s video demek.</string>
++    <string name="morphe_blocklist_saved_counting">(sayılıyor: %1$d/%2$d)</string>
++    <string name="morphe_blocklist_saved_length">⏱️ Arka arkaya izlense, bu kanalların videoları yaklaşık %1$s sürer (gerçek sürelerine göre).</string>
++    <string name="morphe_blocklist_saved_words">🔤 Engellediğin %1$d kelime %2$s video daha gizledi.</string>
++    <string name="morphe_blocklist_saved_total">⏳ Hepsini izleseydin: hayatının yaklaşık %1$s kadarı.</string>
++    <string name="morphe_blocklist_saved_hours">%1$d saat</string>
++    <string name="morphe_blocklist_saved_years">%1$s yıl</string>
++    <string name="morphe_blocklist_saved_days">%1$d gün</string>
++    <string name="morphe_blocklist_saved_lotr">Yüzüklerin Efendisi\'nin uzatılmış versiyonunu %1$s kez izlemeye yeter.</string>
++    <string name="morphe_blocklist_saved_tokyo">Bu, tavana bakarak %1$s kez Paris–Tokyo gidiş-dönüş demek.</string>
++    <string name="morphe_blocklist_saved_zelda">Zelda\'yı %1$s kez bitirmeye yeter… ay pardon, o da engelli.</string>
++    <string name="morphe_blocklist_saved_sleep">Ya da %1$s gece deliksiz uyku. Yatağın teşekkür ediyor.</string>
++    <string name="morphe_blocklist_name_as_word">Kanal engellerken kanal adını da kelime olarak engelle</string>
++    <string name="morphe_blocklist_log_detailed">Ayrıntılı kayıt (gizlenen her video için bir satır)</string>
++    <string name="morphe_blocklist_alert_toast">⚠️ Engel listesi: Uygulama açıldığından beri hiçbir şey gizlenmedi. YouTube bir şeyi değiştirmiş olabilir, Kayıt\'a bak.</string>
++    <string name="morphe_blocklist_search_empty_toast">🙈 Görünür sonuç yok: üst üste %1$s video engel listen tarafından gizlendi. Burada görülecek bir şey yok!</string>
++    <string name="morphe_blocklist_search_block_title">Sonuç bulunamadı</string>
++    <string name="morphe_blocklist_search_block_reason">Beklenen bu: \"%1$s\" engel listende.</string>
++    <string name="morphe_blocklist_search_block_stats">Listen %2$d kanalı ve %3$d kelimeyi engelliyor ve seni şimdiden %1$s videodan kurtardı.</string>
++    <string name="morphe_blocklist_search_block_joke_1">Gerçekten spoiler mı istedin? Seni kendinden kurtardık. 😌</string>
++    <string name="morphe_blocklist_search_block_joke_2">Burada görülecek bir şey yok. Dağılın. 👮</string>
++    <string name="morphe_blocklist_search_block_joke_3">Geçmişteki sen hayır dedi. Onu dinle. 🫡</string>
++    <string name="morphe_blocklist_search_block_joke_4">Bunun yerine bir bardak su içebilirsin. 💧</string>
++    <string name="morphe_blocklist_root_title">Engel listesi</string>
++    <string name="morphe_blocklist_screen_title">Engel listesi</string>
++    <string name="morphe_blocklist_enabled_title">Engel listesini etkinleştir</string>
++    <string name="morphe_blocklist_tab_search">Ara</string>
++    <string name="morphe_blocklist_tab_blocked">Engelli</string>
++    <string name="morphe_blocklist_tab_words">Kelimeler</string>
++    <string name="morphe_blocklist_search_hint">Kanal ara</string>
++    <string name="morphe_blocklist_search_start">Bulmak için bir kanalın adını yaz</string>
++    <string name="morphe_blocklist_search_loading">Aranıyor…</string>
++    <string name="morphe_blocklist_search_none">Kanal bulunamadı</string>
++    <string name="morphe_blocklist_search_error">Arama başarısız oldu. Bağlantını kontrol et.</string>
++    <string name="morphe_blocklist_block_button">Engelle (%1$d)</string>
++    <string name="morphe_blocklist_already_blocked">Zaten engelli</string>
++    <string name="morphe_blocklist_blocked_empty">"Henüz engellenen kanal yok
++    Ara sekmesini veya bir videonun menüsündeki Kanalı engelle düğmesini kullanın"</string>
++    <string name="morphe_blocklist_words_hint">Başlıklarda gizlenecek bir kelime</string>
++    <string name="morphe_blocklist_words_add">Ekle</string>
++    <string name="morphe_blocklist_words_empty">Henüz engellenen kelime yok</string>
++    <string name="morphe_blocklist_word_invalid">Kelime en az 3 karakter olmalı ve listede zaten bulunmamalı</string>
++    <string name="morphe_blocklist_remove">Kaldır</string>
++    <string name="morphe_blocklist_channels_blocked_toast">%1$d kanal engellendi</string>
++    <string name="morphe_blocklist_flyout_block">Kanalı engelle</string>
++    <string name="morphe_blocklist_related_title">%1$s adlı kişinin diğer kanalları</string>
++    <string name="morphe_blocklist_related_hint">Aynı kişinin başka kanalları olabilir. Onları da engellemek için işaretle.</string>
++    <string name="morphe_blocklist_related_block">Seçilenleri engelle</string>
++    <string name="morphe_blocklist_related_no">Hayır, teşekkürler</string>
++    <string name="morphe_blocklist_collab_block_one">Bu kanalı engelle</string>
++    <string name="morphe_blocklist_collab_block_all">%1$d kanalın hepsini engelle</string>
++    <string name="morphe_blocklist_collab_failed">Bu kanal bulunamadı, tekrar dene</string>
++    <string name="morphe_blocklist_flyout_unblock">Kanalın engelini kaldır</string>
++    <string name="morphe_blocklist_flyout_blocked_toast">%1$s engellendi</string>
++    <string name="morphe_blocklist_flyout_unblocked_toast">%1$s engeli kaldırıldı</string>
++    <string name="morphe_blocklist_channel_blocked_toast">Kanal engellendi</string>
++    <string name="morphe_blocklist_tab_log">Kayıt</string>
++    <string name="morphe_blocklist_log_intro">"Engel listesinin yaptıkları, yalnızca bu cihazda tutulur. Video başlığı veya kanal adı içermez. Bir şey gözden kaçarsa ya da bir güncellemeden sonra çalışmayı bırakırsa dışa aktar."</string>
++    <string name="morphe_blocklist_log_export_button">Kaydı dışa aktar</string>
++    <string name="morphe_blocklist_log_clear_button">Kaydı temizle</string>
++    <string name="morphe_blocklist_log_exported_toast">Kayıt dışa aktarıldı</string>
++    <string name="morphe_blocklist_log_cleared_toast">Kayıt temizlendi</string>
++    <string name="morphe_blocklist_export_button">Listeyi dışa aktar</string>
++    <string name="morphe_blocklist_import_button">Liste içe aktar</string>
++    <string name="morphe_blocklist_restore_button">Yedeği geri yükle</string>
++    <string name="morphe_blocklist_export_done_toast">Liste dışa aktarıldı</string>
++    <string name="morphe_blocklist_import_done_toast">%1$d kanal ve %2$d kelime eklendi</string>
++    <string name="morphe_blocklist_import_invalid_toast">Bu dosya bir engel listesi değil</string>
++    <string name="morphe_blocklist_export_failed_toast">Dosya okunamadı veya yazılamadı</string>
++    <string name="morphe_blocklist_restore_done_toast">%1$d kanal geri yüklendi</string>
+ </resources>
+diff --git a/patches/src/main/resources/addresources/values-uk-rUA/youtube/strings.xml b/patches/src/main/resources/addresources/values-uk-rUA/youtube/strings.xml
+index d399c13..edf967b 100644
+--- a/patches/src/main/resources/addresources/values-uk-rUA/youtube/strings.xml
++++ b/patches/src/main/resources/addresources/values-uk-rUA/youtube/strings.xml
+@@ -2720,4 +2720,76 @@ AVC (H.264)
+   <string name="morphe_youtube_builtin_search_history_title">Історія пошуку</string>
+   <string name="morphe_youtube_builtin_search_history_path">Налаштування &gt; Історія та конфіденційність &gt; Призупинити / Очистити історію пошуку</string>
+   <string name="morphe_youtube_builtin_search_history_does">Призупиняє або очищує вашу історію пошуку.</string>
++
++    <!-- Blocklist (youtube-block-channel-patch-for-morphe) -->
++    <string name="morphe_blocklist_saved_title">🛡️ Твої %1$d заблокованих каналів — це %2$s відео, які ти ніколи не побачиш.</string>
++    <string name="morphe_blocklist_saved_counting">(підрахунок: %1$d/%2$d)</string>
++    <string name="morphe_blocklist_saved_length">⏱️ Поспіль відео цих каналів тривають приблизно %1$s (за їхньою реальною тривалістю).</string>
++    <string name="morphe_blocklist_saved_words">🔤 Твої заблоковані слова (%1$d) приховали ще %2$s.</string>
++    <string name="morphe_blocklist_saved_total">⏳ Якби ти переглянув їх усі: приблизно %1$s твого життя.</string>
++    <string name="morphe_blocklist_saved_hours">%1$d год</string>
++    <string name="morphe_blocklist_saved_years">%1$s р.</string>
++    <string name="morphe_blocklist_saved_days">%1$d дн.</string>
++    <string name="morphe_blocklist_saved_lotr">Вистачить, щоб подивитися розширену версію «Володаря перснів» %1$s разів.</string>
++    <string name="morphe_blocklist_saved_tokyo">Це %1$s перельотів Київ–Токіо туди й назад, дивлячись у стелю.</string>
++    <string name="morphe_blocklist_saved_zelda">Вистачить, щоб пройти Zelda %1$s разів… ой, вона ж теж заблокована.</string>
++    <string name="morphe_blocklist_saved_sleep">Або %1$s повноцінних ночей сну. Твоє ліжко каже дякую.</string>
++    <string name="morphe_blocklist_name_as_word">Під час блокування каналу також блокувати його назву як слово</string>
++    <string name="morphe_blocklist_log_detailed">Детальний журнал (один рядок на приховане відео)</string>
++    <string name="morphe_blocklist_alert_toast">⚠️ Чорний список: від запуску застосунку нічого не приховано. Можливо, YouTube щось змінив, зазирни в Журнал.</string>
++    <string name="morphe_blocklist_search_empty_toast">🙈 Немає видимих результатів: %1$s відео поспіль приховано чорним списком. Тут нема на що дивитися!</string>
++    <string name="morphe_blocklist_search_block_title">Нічого не знайдено</string>
++    <string name="morphe_blocklist_search_block_reason">Ще б пак: «%1$s» у твоєму чорному списку.</string>
++    <string name="morphe_blocklist_search_block_stats">Твій список блокує каналів: %2$d, слів: %3$d, і вже вберіг тебе від %1$s відео.</string>
++    <string name="morphe_blocklist_search_block_joke_1">Ти справді хотів спойлерів? Ми врятували тебе від самого себе. 😌</string>
++    <string name="morphe_blocklist_search_block_joke_2">Проходимо, не затримуємося, тут нема на що дивитися. 👮</string>
++    <string name="morphe_blocklist_search_block_joke_3">Ти з минулого сказав «ні». Послухай себе. 🫡</string>
++    <string name="morphe_blocklist_search_block_joke_4">Можна натомість випити склянку води. 💧</string>
++    <string name="morphe_blocklist_root_title">Чорний список</string>
++    <string name="morphe_blocklist_screen_title">Чорний список</string>
++    <string name="morphe_blocklist_enabled_title">Увімкнути чорний список</string>
++    <string name="morphe_blocklist_tab_search">Пошук</string>
++    <string name="morphe_blocklist_tab_blocked">Канали</string>
++    <string name="morphe_blocklist_tab_words">Слова</string>
++    <string name="morphe_blocklist_search_hint">Знайти канал</string>
++    <string name="morphe_blocklist_search_start">Введи назву каналу, щоб знайти його</string>
++    <string name="morphe_blocklist_search_loading">Пошук…</string>
++    <string name="morphe_blocklist_search_none">Канали не знайдено</string>
++    <string name="morphe_blocklist_search_error">Помилка пошуку. Перевір з\'єднання.</string>
++    <string name="morphe_blocklist_block_button">Заблокувати (%1$d)</string>
++    <string name="morphe_blocklist_already_blocked">Уже заблоковано</string>
++    <string name="morphe_blocklist_blocked_empty">"Заблокованих каналів поки немає
++    Скористайтеся вкладкою Пошук або кнопкою Заблокувати канал у меню відео"</string>
++    <string name="morphe_blocklist_words_hint">Слово, яке приховати в назвах</string>
++    <string name="morphe_blocklist_words_add">Додати</string>
++    <string name="morphe_blocklist_words_empty">Заблокованих слів поки немає</string>
++    <string name="morphe_blocklist_word_invalid">Слово має містити щонайменше 3 символи й ще не бути в списку</string>
++    <string name="morphe_blocklist_remove">Видалити</string>
++    <string name="morphe_blocklist_channels_blocked_toast">Заблоковано каналів: %1$d</string>
++    <string name="morphe_blocklist_flyout_block">Заблокувати канал</string>
++    <string name="morphe_blocklist_related_title">Інші канали %1$s</string>
++    <string name="morphe_blocklist_related_hint">У цього автора можуть бути й інші канали. Познач ті, що теж заблокувати.</string>
++    <string name="morphe_blocklist_related_block">Заблокувати вибрані</string>
++    <string name="morphe_blocklist_related_no">Ні, дякую</string>
++    <string name="morphe_blocklist_collab_block_one">Заблокувати цей канал</string>
++    <string name="morphe_blocklist_collab_block_all">Заблокувати всі канали (%1$d)</string>
++    <string name="morphe_blocklist_collab_failed">Канал не знайдено, спробуй ще раз</string>
++    <string name="morphe_blocklist_flyout_unblock">Розблокувати канал</string>
++    <string name="morphe_blocklist_flyout_blocked_toast">%1$s: заблоковано</string>
++    <string name="morphe_blocklist_flyout_unblocked_toast">%1$s: розблоковано</string>
++    <string name="morphe_blocklist_channel_blocked_toast">Канал заблоковано</string>
++    <string name="morphe_blocklist_tab_log">Журнал</string>
++    <string name="morphe_blocklist_log_intro">"Що зробив чорний список. Зберігається лише на цьому пристрої, без назв відео й каналів. Експортуй його, якщо щось проскочило або перестало працювати після оновлення."</string>
++    <string name="morphe_blocklist_log_export_button">Експортувати журнал</string>
++    <string name="morphe_blocklist_log_clear_button">Очистити журнал</string>
++    <string name="morphe_blocklist_log_exported_toast">Журнал експортовано</string>
++    <string name="morphe_blocklist_log_cleared_toast">Журнал очищено</string>
++    <string name="morphe_blocklist_export_button">Експортувати список</string>
++    <string name="morphe_blocklist_import_button">Імпортувати список</string>
++    <string name="morphe_blocklist_restore_button">Відновити з копії</string>
++    <string name="morphe_blocklist_export_done_toast">Список експортовано</string>
++    <string name="morphe_blocklist_import_done_toast">Додано каналів: %1$d, слів: %2$d</string>
++    <string name="morphe_blocklist_import_invalid_toast">Цей файл не є чорним списком</string>
++    <string name="morphe_blocklist_export_failed_toast">Не вдалося прочитати або записати файл</string>
++    <string name="morphe_blocklist_restore_done_toast">Відновлено каналів: %1$d</string>
+ </resources>
+diff --git a/patches/src/main/resources/addresources/values-vi-rVN/youtube/strings.xml b/patches/src/main/resources/addresources/values-vi-rVN/youtube/strings.xml
+index 84dfb51..8f08696 100644
+--- a/patches/src/main/resources/addresources/values-vi-rVN/youtube/strings.xml
++++ b/patches/src/main/resources/addresources/values-vi-rVN/youtube/strings.xml
+@@ -2720,4 +2720,76 @@ Bấm vào đây để truy cập OpenRouter.ai"</string>
+   <string name="morphe_youtube_builtin_search_history_title">Lịch sử tìm kiếm</string>
+   <string name="morphe_youtube_builtin_search_history_path">Cài đặt &gt; Nhật ký &amp; quyền riêng tư &gt; Tạm dừng / Xóa lịch sử tìm kiếm</string>
+   <string name="morphe_youtube_builtin_search_history_does">Tạm dừng hoặc xóa lịch sử tìm kiếm của bạn.</string>
++
++    <!-- Blocklist (youtube-block-channel-patch-for-morphe) -->
++    <string name="morphe_blocklist_saved_title">🛡️ %1$d kênh bạn đã chặn có tổng cộng %2$s video mà bạn sẽ không bao giờ phải thấy.</string>
++    <string name="morphe_blocklist_saved_counting">(đang đếm: %1$d/%2$d)</string>
++    <string name="morphe_blocklist_saved_length">⏱️ Xem liền một mạch, video của các kênh này dài khoảng %1$s (theo thời lượng thực).</string>
++    <string name="morphe_blocklist_saved_words">🔤 %1$d từ bạn đã chặn còn ẩn thêm %2$s video.</string>
++    <string name="morphe_blocklist_saved_total">⏳ Nếu xem hết: mất khoảng %1$s cuộc đời bạn.</string>
++    <string name="morphe_blocklist_saved_hours">%1$d giờ</string>
++    <string name="morphe_blocklist_saved_years">%1$s năm</string>
++    <string name="morphe_blocklist_saved_days">%1$d ngày</string>
++    <string name="morphe_blocklist_saved_lotr">Đủ để xem Chúa tể những chiếc nhẫn bản mở rộng %1$s lần.</string>
++    <string name="morphe_blocklist_saved_tokyo">Bằng %1$s chuyến bay khứ hồi Paris–Tokyo chỉ ngồi nhìn trần máy bay.</string>
++    <string name="morphe_blocklist_saved_zelda">Đủ để phá đảo Zelda %1$s lần… à quên, cái đó cũng bị chặn rồi.</string>
++    <string name="morphe_blocklist_saved_sleep">Hoặc %1$s đêm ngủ ngon trọn giấc. Giường của bạn cảm ơn đấy.</string>
++    <string name="morphe_blocklist_name_as_word">Khi chặn kênh, chặn luôn tên kênh như một từ</string>
++    <string name="morphe_blocklist_log_detailed">Nhật ký chi tiết (mỗi video bị ẩn một dòng)</string>
++    <string name="morphe_blocklist_alert_toast">⚠️ Danh sách chặn: chưa ẩn gì kể từ khi mở ứng dụng. Có thể YouTube đã thay đổi gì đó, hãy xem Nhật ký.</string>
++    <string name="morphe_blocklist_search_empty_toast">🙈 Không có kết quả hiển thị: %1$s video liên tiếp bị danh sách chặn ẩn đi. Ở đây chẳng có gì đâu!</string>
++    <string name="morphe_blocklist_search_block_title">Không tìm thấy kết quả nào</string>
++    <string name="morphe_blocklist_search_block_reason">Đương nhiên: \"%1$s\" nằm trong danh sách chặn của bạn.</string>
++    <string name="morphe_blocklist_search_block_stats">Danh sách của bạn chặn %2$d kênh và %3$d từ, và đã giúp bạn tránh %1$s video.</string>
++    <string name="morphe_blocklist_search_block_joke_1">Bạn thật sự muốn bị spoil à? Bọn mình đã cứu bạn khỏi chính bạn. 😌</string>
++    <string name="morphe_blocklist_search_block_joke_2">Không có gì để xem đâu. Giải tán. 👮</string>
++    <string name="morphe_blocklist_search_block_joke_3">Bạn của quá khứ đã nói không. Nghe lời bạn ấy đi. 🫡</string>
++    <string name="morphe_blocklist_search_block_joke_4">Thay vào đó, đi uống cốc nước đi. 💧</string>
++    <string name="morphe_blocklist_root_title">Danh sách chặn</string>
++    <string name="morphe_blocklist_screen_title">Danh sách chặn</string>
++    <string name="morphe_blocklist_enabled_title">Bật danh sách chặn</string>
++    <string name="morphe_blocklist_tab_search">Tìm kiếm</string>
++    <string name="morphe_blocklist_tab_blocked">Đã chặn</string>
++    <string name="morphe_blocklist_tab_words">Từ</string>
++    <string name="morphe_blocklist_search_hint">Tìm kiếm kênh</string>
++    <string name="morphe_blocklist_search_start">Nhập tên kênh để tìm</string>
++    <string name="morphe_blocklist_search_loading">Đang tìm…</string>
++    <string name="morphe_blocklist_search_none">Không tìm thấy kênh nào</string>
++    <string name="morphe_blocklist_search_error">Tìm kiếm thất bại. Hãy kiểm tra kết nối.</string>
++    <string name="morphe_blocklist_block_button">Chặn (%1$d)</string>
++    <string name="morphe_blocklist_already_blocked">Đã chặn</string>
++    <string name="morphe_blocklist_blocked_empty">"Chưa chặn kênh nào
++    Dùng thẻ Tìm kiếm hoặc nút Chặn kênh trong trình đơn của video"</string>
++    <string name="morphe_blocklist_words_hint">Từ cần ẩn trong tiêu đề</string>
++    <string name="morphe_blocklist_words_add">Thêm</string>
++    <string name="morphe_blocklist_words_empty">Chưa chặn từ nào</string>
++    <string name="morphe_blocklist_word_invalid">Từ phải có ít nhất 3 ký tự và chưa có trong danh sách</string>
++    <string name="morphe_blocklist_remove">Xóa</string>
++    <string name="morphe_blocklist_channels_blocked_toast">Đã chặn %1$d kênh</string>
++    <string name="morphe_blocklist_flyout_block">Chặn kênh</string>
++    <string name="morphe_blocklist_related_title">Các kênh khác của %1$s</string>
++    <string name="morphe_blocklist_related_hint">Cùng một người có thể có nhiều kênh khác. Đánh dấu những kênh muốn chặn luôn.</string>
++    <string name="morphe_blocklist_related_block">Chặn mục đã chọn</string>
++    <string name="morphe_blocklist_related_no">Không, cảm ơn</string>
++    <string name="morphe_blocklist_collab_block_one">Chặn kênh này</string>
++    <string name="morphe_blocklist_collab_block_all">Chặn cả %1$d kênh</string>
++    <string name="morphe_blocklist_collab_failed">Không tìm thấy kênh này, hãy thử lại</string>
++    <string name="morphe_blocklist_flyout_unblock">Bỏ chặn kênh</string>
++    <string name="morphe_blocklist_flyout_blocked_toast">Đã chặn %1$s</string>
++    <string name="morphe_blocklist_flyout_unblocked_toast">Đã bỏ chặn %1$s</string>
++    <string name="morphe_blocklist_channel_blocked_toast">Đã chặn kênh</string>
++    <string name="morphe_blocklist_tab_log">Nhật ký</string>
++    <string name="morphe_blocklist_log_intro">"Những gì danh sách chặn đã làm, chỉ lưu trên thiết bị này. Không chứa tiêu đề video hay tên kênh nào. Hãy xuất nhật ký nếu có gì lọt qua hoặc ngừng hoạt động sau khi cập nhật."</string>
++    <string name="morphe_blocklist_log_export_button">Xuất nhật ký</string>
++    <string name="morphe_blocklist_log_clear_button">Xóa nhật ký</string>
++    <string name="morphe_blocklist_log_exported_toast">Đã xuất nhật ký</string>
++    <string name="morphe_blocklist_log_cleared_toast">Đã xóa nhật ký</string>
++    <string name="morphe_blocklist_export_button">Xuất danh sách</string>
++    <string name="morphe_blocklist_import_button">Nhập danh sách</string>
++    <string name="morphe_blocklist_restore_button">Khôi phục bản sao lưu</string>
++    <string name="morphe_blocklist_export_done_toast">Đã xuất danh sách</string>
++    <string name="morphe_blocklist_import_done_toast">Đã thêm %1$d kênh và %2$d từ</string>
++    <string name="morphe_blocklist_import_invalid_toast">Tệp này không phải danh sách chặn</string>
++    <string name="morphe_blocklist_export_failed_toast">Không thể đọc hoặc ghi tệp</string>
++    <string name="morphe_blocklist_restore_done_toast">Đã khôi phục %1$d kênh</string>
+ </resources>
+diff --git a/patches/src/main/resources/addresources/values-zh-rCN/youtube/strings.xml b/patches/src/main/resources/addresources/values-zh-rCN/youtube/strings.xml
+index a71de1d..b4fc139 100644
+--- a/patches/src/main/resources/addresources/values-zh-rCN/youtube/strings.xml
++++ b/patches/src/main/resources/addresources/values-zh-rCN/youtube/strings.xml
+@@ -2720,4 +2720,76 @@ AVC (H.264)
+   <string name="morphe_youtube_builtin_search_history_title">搜索历史记录</string>
+   <string name="morphe_youtube_builtin_search_history_path">设置 &gt; 历史记录 &amp; 隐私 &gt; 暂停 / 清除搜索历史记录</string>
+   <string name="morphe_youtube_builtin_search_history_does">暂停或清除您的搜索历史记录。</string>
++
++    <!-- Blocklist (youtube-block-channel-patch-for-morphe) -->
++    <string name="morphe_blocklist_saved_title">🛡️ 你屏蔽的 %1$d 个频道加起来有 %2$s 个视频，你再也不会看到了。</string>
++    <string name="morphe_blocklist_saved_counting">（统计中：%1$d/%2$d）</string>
++    <string name="morphe_blocklist_saved_length">⏱️ 这些频道的视频连起来大约要播 %1$s（按实际时长计算）。</string>
++    <string name="morphe_blocklist_saved_words">🔤 你屏蔽的 %1$d 个关键词又隐藏了 %2$s 个。</string>
++    <string name="morphe_blocklist_saved_total">⏳ 要是全看完：大约花掉你人生的 %1$s。</string>
++    <string name="morphe_blocklist_saved_hours">%1$d 小时</string>
++    <string name="morphe_blocklist_saved_years">%1$s 年</string>
++    <string name="morphe_blocklist_saved_days">%1$d 天</string>
++    <string name="morphe_blocklist_saved_lotr">够你把《指环王》加长版看 %1$s 遍。</string>
++    <string name="morphe_blocklist_saved_tokyo">相当于巴黎–东京往返 %1$s 次，全程盯着天花板。</string>
++    <string name="morphe_blocklist_saved_zelda">够你通关塞尔达 %1$s 次……哦等等，这个也被屏蔽了。</string>
++    <string name="morphe_blocklist_saved_sleep">或者睡 %1$s 个整觉。你的床向你道谢。</string>
++    <string name="morphe_blocklist_name_as_word">屏蔽频道时，同时将频道名称作为关键词屏蔽</string>
++    <string name="morphe_blocklist_log_detailed">详细日志（每个隐藏的视频一行）</string>
++    <string name="morphe_blocklist_alert_toast">⚠️ 屏蔽列表：应用启动后还没有隐藏任何内容。YouTube 可能改了什么，请查看日志。</string>
++    <string name="morphe_blocklist_search_empty_toast">🙈 没有可显示的结果：连续 %1$s 个视频被你的屏蔽列表隐藏了。这里没什么好看的！</string>
++    <string name="morphe_blocklist_search_block_title">未找到任何结果</string>
++    <string name="morphe_blocklist_search_block_reason">意料之中：“%1$s”在你的屏蔽列表里。</string>
++    <string name="morphe_blocklist_search_block_stats">你的列表屏蔽了 %2$d 个频道和 %3$d 个关键词，已经帮你挡掉了 %1$s 个视频。</string>
++    <string name="morphe_blocklist_search_block_joke_1">你真的想被剧透吗？我们把你从自己手里救下来了。😌</string>
++    <string name="morphe_blocklist_search_block_joke_2">这里没什么好看的，散了吧。👮</string>
++    <string name="morphe_blocklist_search_block_joke_3">过去的你说了不行。听过去的你的。🫡</string>
++    <string name="morphe_blocklist_search_block_joke_4">不如去喝杯水吧。💧</string>
++    <string name="morphe_blocklist_root_title">屏蔽列表</string>
++    <string name="morphe_blocklist_screen_title">屏蔽列表</string>
++    <string name="morphe_blocklist_enabled_title">启用屏蔽列表</string>
++    <string name="morphe_blocklist_tab_search">搜索</string>
++    <string name="morphe_blocklist_tab_blocked">已屏蔽</string>
++    <string name="morphe_blocklist_tab_words">关键词</string>
++    <string name="morphe_blocklist_search_hint">搜索频道</string>
++    <string name="morphe_blocklist_search_start">输入频道名称来查找</string>
++    <string name="morphe_blocklist_search_loading">正在搜索…</string>
++    <string name="morphe_blocklist_search_none">未找到频道</string>
++    <string name="morphe_blocklist_search_error">搜索失败，请检查网络连接。</string>
++    <string name="morphe_blocklist_block_button">屏蔽 (%1$d)</string>
++    <string name="morphe_blocklist_already_blocked">已屏蔽</string>
++    <string name="morphe_blocklist_blocked_empty">"还没有屏蔽任何频道
++    使用“搜索”标签页，或视频菜单中的“屏蔽频道”按钮"</string>
++    <string name="morphe_blocklist_words_hint">要在标题中隐藏的关键词</string>
++    <string name="morphe_blocklist_words_add">添加</string>
++    <string name="morphe_blocklist_words_empty">还没有屏蔽任何关键词</string>
++    <string name="morphe_blocklist_word_invalid">关键词至少需要 3 个字符，且不能已在列表中</string>
++    <string name="morphe_blocklist_remove">移除</string>
++    <string name="morphe_blocklist_channels_blocked_toast">已屏蔽 %1$d 个频道</string>
++    <string name="morphe_blocklist_flyout_block">屏蔽频道</string>
++    <string name="morphe_blocklist_related_title">%1$s 的其他频道</string>
++    <string name="morphe_blocklist_related_hint">同一个人可能还有其他频道。勾选要一起屏蔽的频道。</string>
++    <string name="morphe_blocklist_related_block">屏蔽所选频道</string>
++    <string name="morphe_blocklist_related_no">不用了</string>
++    <string name="morphe_blocklist_collab_block_one">屏蔽此频道</string>
++    <string name="morphe_blocklist_collab_block_all">屏蔽全部 %1$d 个频道</string>
++    <string name="morphe_blocklist_collab_failed">找不到此频道，请重试</string>
++    <string name="morphe_blocklist_flyout_unblock">取消屏蔽频道</string>
++    <string name="morphe_blocklist_flyout_blocked_toast">已屏蔽 %1$s</string>
++    <string name="morphe_blocklist_flyout_unblocked_toast">已取消屏蔽 %1$s</string>
++    <string name="morphe_blocklist_channel_blocked_toast">已屏蔽频道</string>
++    <string name="morphe_blocklist_tab_log">日志</string>
++    <string name="morphe_blocklist_log_intro">"屏蔽列表的运行记录，仅保存在此设备上。不包含任何视频标题或频道名称。如果有漏网之鱼，或更新后不起作用了，请导出日志。"</string>
++    <string name="morphe_blocklist_log_export_button">导出日志</string>
++    <string name="morphe_blocklist_log_clear_button">清除日志</string>
++    <string name="morphe_blocklist_log_exported_toast">日志已导出</string>
++    <string name="morphe_blocklist_log_cleared_toast">日志已清除</string>
++    <string name="morphe_blocklist_export_button">导出列表</string>
++    <string name="morphe_blocklist_import_button">导入列表</string>
++    <string name="morphe_blocklist_restore_button">恢复备份</string>
++    <string name="morphe_blocklist_export_done_toast">列表已导出</string>
++    <string name="morphe_blocklist_import_done_toast">已添加 %1$d 个频道和 %2$d 个关键词</string>
++    <string name="morphe_blocklist_import_invalid_toast">此文件不是屏蔽列表</string>
++    <string name="morphe_blocklist_export_failed_toast">无法读取或写入文件</string>
++    <string name="morphe_blocklist_restore_done_toast">已恢复 %1$d 个频道</string>
+ </resources>
+diff --git a/patches/src/main/resources/addresources/values-zh-rTW/youtube/strings.xml b/patches/src/main/resources/addresources/values-zh-rTW/youtube/strings.xml
+index 0dd5b9c..dd84c0f 100644
+--- a/patches/src/main/resources/addresources/values-zh-rTW/youtube/strings.xml
++++ b/patches/src/main/resources/addresources/values-zh-rTW/youtube/strings.xml
+@@ -2717,4 +2717,76 @@ AVC (H.264)
+   <string name="morphe_youtube_builtin_search_history_title">搜尋記錄</string>
+   <string name="morphe_youtube_builtin_search_history_path">設定 &gt; 記錄 &amp; 隱私 &gt; 暫停 / 清除搜尋記錄</string>
+   <string name="morphe_youtube_builtin_search_history_does">暫停或清除您的搜尋記錄。</string>
++
++    <!-- Blocklist (youtube-block-channel-patch-for-morphe) -->
++    <string name="morphe_blocklist_saved_title">🛡️ 你封鎖的 %1$d 個頻道加起來有 %2$s 部影片，你再也不會看到了。</string>
++    <string name="morphe_blocklist_saved_counting">（統計中：%1$d/%2$d）</string>
++    <string name="morphe_blocklist_saved_length">⏱️ 這些頻道的影片連起來大約要播 %1$s（依實際長度計算）。</string>
++    <string name="morphe_blocklist_saved_words">🔤 你封鎖的 %1$d 個關鍵字又隱藏了 %2$s 部。</string>
++    <string name="morphe_blocklist_saved_total">⏳ 要是全部看完：大約花掉你人生的 %1$s。</string>
++    <string name="morphe_blocklist_saved_hours">%1$d 小時</string>
++    <string name="morphe_blocklist_saved_years">%1$s 年</string>
++    <string name="morphe_blocklist_saved_days">%1$d 天</string>
++    <string name="morphe_blocklist_saved_lotr">夠你把《魔戒》加長版看 %1$s 遍。</string>
++    <string name="morphe_blocklist_saved_tokyo">等於巴黎–東京來回 %1$s 趟，全程盯著天花板。</string>
++    <string name="morphe_blocklist_saved_zelda">夠你破關薩爾達 %1$s 次……啊等等，這個也被封鎖了。</string>
++    <string name="morphe_blocklist_saved_sleep">或是好好睡 %1$s 個整晚。你的床向你道謝。</string>
++    <string name="morphe_blocklist_name_as_word">封鎖頻道時，也把頻道名稱當成關鍵字封鎖</string>
++    <string name="morphe_blocklist_log_detailed">詳細記錄（每部隱藏的影片一行）</string>
++    <string name="morphe_blocklist_alert_toast">⚠️ 封鎖清單：應用程式啟動後還沒有隱藏任何內容。YouTube 可能改了什麼，請查看記錄。</string>
++    <string name="morphe_blocklist_search_empty_toast">🙈 沒有可顯示的結果：連續 %1$s 部影片被你的封鎖清單隱藏了。這裡沒什麼好看的！</string>
++    <string name="morphe_blocklist_search_block_title">找不到任何結果</string>
++    <string name="morphe_blocklist_search_block_reason">意料之中：「%1$s」在你的封鎖清單裡。</string>
++    <string name="morphe_blocklist_search_block_stats">你的清單封鎖了 %2$d 個頻道和 %3$d 個關鍵字，已經幫你擋掉 %1$s 部影片。</string>
++    <string name="morphe_blocklist_search_block_joke_1">你真的想被爆雷嗎？我們把你從自己手中救回來了。😌</string>
++    <string name="morphe_blocklist_search_block_joke_2">這裡沒什麼好看的，散會散會。👮</string>
++    <string name="morphe_blocklist_search_block_joke_3">過去的你說了不行。聽過去的你的話。🫡</string>
++    <string name="morphe_blocklist_search_block_joke_4">不如去喝杯水吧。💧</string>
++    <string name="morphe_blocklist_root_title">封鎖清單</string>
++    <string name="morphe_blocklist_screen_title">封鎖清單</string>
++    <string name="morphe_blocklist_enabled_title">啟用封鎖清單</string>
++    <string name="morphe_blocklist_tab_search">搜尋</string>
++    <string name="morphe_blocklist_tab_blocked">已封鎖</string>
++    <string name="morphe_blocklist_tab_words">關鍵字</string>
++    <string name="morphe_blocklist_search_hint">搜尋頻道</string>
++    <string name="morphe_blocklist_search_start">輸入頻道名稱來尋找</string>
++    <string name="morphe_blocklist_search_loading">搜尋中…</string>
++    <string name="morphe_blocklist_search_none">找不到頻道</string>
++    <string name="morphe_blocklist_search_error">搜尋失敗，請檢查網路連線。</string>
++    <string name="morphe_blocklist_block_button">封鎖 (%1$d)</string>
++    <string name="morphe_blocklist_already_blocked">已封鎖</string>
++    <string name="morphe_blocklist_blocked_empty">"尚未封鎖任何頻道
++    使用「搜尋」分頁，或影片選單中的「封鎖頻道」按鈕"</string>
++    <string name="morphe_blocklist_words_hint">要在標題中隱藏的關鍵字</string>
++    <string name="morphe_blocklist_words_add">新增</string>
++    <string name="morphe_blocklist_words_empty">還沒有封鎖任何關鍵字</string>
++    <string name="morphe_blocklist_word_invalid">關鍵字至少要有 3 個字元，且不能已在清單中</string>
++    <string name="morphe_blocklist_remove">移除</string>
++    <string name="morphe_blocklist_channels_blocked_toast">已封鎖 %1$d 個頻道</string>
++    <string name="morphe_blocklist_flyout_block">封鎖頻道</string>
++    <string name="morphe_blocklist_related_title">%1$s 的其他頻道</string>
++    <string name="morphe_blocklist_related_hint">同一個人可能還有其他頻道。勾選要一起封鎖的頻道。</string>
++    <string name="morphe_blocklist_related_block">封鎖所選頻道</string>
++    <string name="morphe_blocklist_related_no">不用了</string>
++    <string name="morphe_blocklist_collab_block_one">封鎖這個頻道</string>
++    <string name="morphe_blocklist_collab_block_all">封鎖全部 %1$d 個頻道</string>
++    <string name="morphe_blocklist_collab_failed">找不到這個頻道，請再試一次</string>
++    <string name="morphe_blocklist_flyout_unblock">解除封鎖頻道</string>
++    <string name="morphe_blocklist_flyout_blocked_toast">已封鎖 %1$s</string>
++    <string name="morphe_blocklist_flyout_unblocked_toast">已解除封鎖 %1$s</string>
++    <string name="morphe_blocklist_channel_blocked_toast">已封鎖頻道</string>
++    <string name="morphe_blocklist_tab_log">記錄</string>
++    <string name="morphe_blocklist_log_intro">"封鎖清單的運作記錄，只儲存在這部裝置上。不含任何影片標題或頻道名稱。如果有漏網之魚，或更新後失效了，請匯出記錄。"</string>
++    <string name="morphe_blocklist_log_export_button">匯出記錄</string>
++    <string name="morphe_blocklist_log_clear_button">清除記錄</string>
++    <string name="morphe_blocklist_log_exported_toast">已匯出記錄</string>
++    <string name="morphe_blocklist_log_cleared_toast">已清除記錄</string>
++    <string name="morphe_blocklist_export_button">匯出清單</string>
++    <string name="morphe_blocklist_import_button">匯入清單</string>
++    <string name="morphe_blocklist_restore_button">還原備份</string>
++    <string name="morphe_blocklist_export_done_toast">已匯出清單</string>
++    <string name="morphe_blocklist_import_done_toast">已新增 %1$d 個頻道和 %2$d 個關鍵字</string>
++    <string name="morphe_blocklist_import_invalid_toast">這個檔案不是封鎖清單</string>
++    <string name="morphe_blocklist_export_failed_toast">無法讀取或寫入檔案</string>
++    <string name="morphe_blocklist_restore_done_toast">已還原 %1$d 個頻道</string>
  </resources>
 diff --git a/patches/src/main/resources/addresources/values/youtube/strings.xml b/patches/src/main/resources/addresources/values/youtube/strings.xml
 index a3b2872..c9f38cc 100644
